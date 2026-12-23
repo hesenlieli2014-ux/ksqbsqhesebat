@@ -44,21 +44,77 @@ section:has(#gradeChartContainer), section:has(#statTotal) i { display:none !imp
 section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:none !important; }
 </style>
 
+  <style>
+    /* ===== Giriş / rollar / silinənlər üçün əlavə stillər ===== */
+    .kx-gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(1200px 600px at 50% -10%,rgba(14,165,233,.14),transparent),#0b0e14;overflow-y:auto}
+    .kx-gate.kx-hide{display:none}
+    .kx-card{width:100%;max-width:400px;background:#151923;border:1px solid #262c3d;border-radius:16px;padding:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.6)}
+    .kx-logo{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#6366f1,#9333ea);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+    .kx-h{text-align:center;font-size:17px;font-weight:700;color:#fff;margin-bottom:4px}
+    .kx-sub{text-align:center;font-size:12px;color:#94a3b8}
+    .kx-tabs{display:flex;gap:4px;background:#0b0e14;border:1px solid #262c3d;border-radius:12px;padding:4px;margin:14px 0 4px}
+    .kx-tab{flex:1;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:600;color:#94a3b8;cursor:pointer}
+    .kx-tab-on{background:#0ea5e9;color:#fff}
+    .kx-label{display:block;font-size:12px;font-weight:500;color:#94a3b8;margin:12px 0 4px}
+    .kx-input{width:100%;background:#0b0e14;border:1px solid #262c3d;border-radius:12px;padding:10px 14px;color:#fff;font-size:14px;outline:none}
+    .kx-input:focus{border-color:#0ea5e9}
+    .kx-btn{padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid transparent}
+    .kx-btn:disabled{opacity:.5;cursor:default}
+    .kx-btn-block{width:100%;margin-top:16px}
+    .kx-btn-primary{background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff}
+    .kx-btn-ghost{background:#0b0e14;border-color:#262c3d;color:#cbd5e1}
+    .kx-btn-danger{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+    .kx-btn-ok{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+    .kx-btn-sm{padding:6px 12px;font-size:12px;border-radius:10px}
+    .kx-link{background:none;color:#38bdf8;font-size:12px;margin-top:12px;display:block;width:100%;text-align:center;cursor:pointer}
+    .kx-msg{display:none;margin-top:12px;padding:9px 12px;border-radius:10px;font-size:12px;border:1px solid}
+    .kx-msg-err{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+    .kx-msg-ok{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#6ee7b7}
+    .kx-note{font-size:11px;color:#64748b;margin-top:10px;text-align:center}
+    .kx-role{display:none;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;border:1px solid}
+    .kx-role-admin{background:rgba(168,85,247,.15);color:#d8b4fe;border-color:rgba(168,85,247,.35)}
+    .kx-role-teacher{background:rgba(14,165,233,.15);color:#7dd3fc;border-color:rgba(14,165,233,.35)}
+    .kx-role-viewer{background:rgba(148,163,184,.15);color:#cbd5e1;border-color:rgba(148,163,184,.35)}
+    .kx-menu-user{padding:8px 12px 10px;border-bottom:1px solid #262c3d;margin-bottom:4px;display:flex;flex-direction:column;font-size:12px;color:#94a3b8}
+    .kx-menu-user strong{color:#fff;font-size:13px}
+    .kx-count{margin-left:auto;background:#ef4444;color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 7px}
+    .kx-modal-card{background:#151923;border:1px solid #262c3d;border-radius:16px;width:100%;max-width:680px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,.6)}
+    .kx-modal-head{padding:16px 20px;border-bottom:1px solid #262c3d;display:flex;justify-content:space-between;align-items:center}
+    .kx-modal-head h3{color:#fff;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+    .kx-modal-body{padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+    .kx-box{background:#0b0e14;border:1px solid #262c3d;border-radius:12px;padding:12px}
+    .kx-title-sm{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8}
+    .kx-user-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .kx-user-name{color:#fff;font-weight:600;font-size:13px}
+    .kx-user-mail{color:#94a3b8;font-size:11px;word-break:break-all}
+    .kx-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+    .kx-sel{width:auto;flex:1;min-width:130px;padding:7px 10px;font-size:12px}
+    .kx-subjects{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .kx-chk{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#cbd5e1;background:#151923;border:1px solid #262c3d;border-radius:8px;padding:4px 8px;cursor:pointer}
+    .kx-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+    .kx-status-active{background:rgba(16,185,129,.15);color:#6ee7b7;border-color:rgba(16,185,129,.35)}
+    .kx-status-pending{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+    .kx-status-disabled{background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.35)}
+    .kx-chip{font-size:10px;background:#262c3d;color:#cbd5e1;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:600}
+    .kx-trow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .kx-empty{text-align:center;color:#94a3b8;font-size:13px;padding:24px 8px}
+    .kx-find{position:relative;margin-bottom:16px}
+    .kx-find-list{display:none;margin-top:6px;max-height:320px;overflow-y:auto;background:#0b0e14;border:1px solid #262c3d;border-radius:12px}
+    .kx-find-item{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;text-align:left;font-size:13px;color:#fff;border-bottom:1px solid #262c3d}
+    .kx-find-item:hover,.kx-find-item:focus{background:#1d2230}
+    .kx-find-meta{color:#94a3b8;font-size:11px;white-space:nowrap}
+    .kx-score{width:76px;padding:6px 8px;text-align:center}
+    .kx-utis{display:block;font-size:11px;font-weight:400;color:#94a3b8}
+    @media print{ .kx-gate{display:none !important} }
+  </style>
 <style>
   /* Filtrlər yuxarıda, düymələr aşağıda */
   #filtersSection > .flex { flex-direction: column; align-items: stretch; gap: 16px; }
-
   #filtersSection > .flex > .grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; }
   #filtersSection select { height: 44px; text-overflow: ellipsis; }
   #filtersSection label { white-space: nowrap; }
-
-  /* Bütün düymələr eyni ölçüdə */
-  #filtersSection > .flex > .flex {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
-    padding-top: 16px; border-top: 1px solid #262c3d;
-  }
+  #filtersSection > .flex > .flex { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; padding-top: 16px; border-top: 1px solid #262c3d; }
   #filtersSection > .flex > .flex button { min-height: 44px; justify-content: center; white-space: nowrap; }
-
   @media (max-width: 480px) {
     #filtersSection > .flex > .grid { grid-template-columns: 1fr 1fr; }
     #filtersSection > .flex > .flex { grid-template-columns: 1fr; }
@@ -161,7 +217,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
           <button id="btnExportJSON" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-download w-4 text-center text-slate-400"></i>Ehtiyat nüsxə (JSON)</button>
             <button id="btnImportJSONTrigger" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-upload w-4 text-center text-slate-400"></i>Nüsxədən bərpa et</button>
             <div class="my-1 border-t border-borderDark"></div>
-            <button id="btnOpenSettings" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-gear w-4 text-center text-slate-400"></i>Fənn və indekslər</button>
+            <button id="btnOpenSettings" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-gear w-4 text-center text-slate-400"></i>Fənn və paralellər</button>
             <button id="btnOpenFirebaseModal" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-database w-4 text-center text-slate-400"></i><span id="headerFirebaseBtnText">Firebase</span></button>
         </details>
           <div style="border-top:1px solid #262c3d;margin-top:4px;padding-top:4px"><button id="btnSignOut" style="display:none" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-4 text-center text-red-400"></i>Çıxış</button></div>
@@ -222,10 +278,10 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
             </select>
           </div>
 
-          <!-- İndeks seçimi -->
+          <!-- Paralel seçimi -->
           <div>
             <label for="selectParallel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-              İndeks
+              Paralel
             </label>
             <select id="selectParallel" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none transition-colors">
             </select>
@@ -258,9 +314,9 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
           <button id="btnBulkAdd" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 text-sm font-semibold transition-all flex items-center justify-center gap-2 active:scale-95">
             <i class="fa-solid fa-users-viewfinder"></i> Bütün sinfi əlavə et
           </button>
-          <button id="btnKsq16" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-sm font-semibold">16 sual üzrə hesablama</button>
-          <button id="btnExcelImport" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-file-excel"></i> Excel yüklə</button>
-          <button id="btnExcelTemplate" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Excel şablonu</button>
+          <button id="btnKsq16" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold border flex items-center justify-center gap-2 bg-amber-500/15 border-amber-500/40 text-amber-300">16 sual üzrə hesablama</button>
+          <button id="btnExcelImport" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold border flex items-center justify-center gap-2 bg-sky-500/15 border-sky-500/40 text-sky-300"><i class="fa-solid fa-file-excel"></i> Excel yüklə</button>
+          <button id="btnExcelTemplate" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold border flex items-center justify-center gap-2 bg-sky-500/15 border-sky-500/40 text-sky-300"><i class="fa-solid fa-download"></i> Excel şablonu</button>
           <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
         </div>
       </div>
@@ -431,7 +487,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
             <i class="fa-solid fa-sitemap text-sky-400"></i> Bütün Linklər Kataloqu (Link Ağacı)
           </h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            2-ci sinifdən 11-ci sinfə qədər bütün sinif, indeks və fənlər üzrə hazır paylaşım linkləri. Yaşıl nöqtə real nəticə daxil edilmiş fənləri göstərir.
+            2-ci sinifdən 11-ci sinfə qədər bütün sinif, paralel və fənlər üzrə hazır paylaşım linkləri. Yaşıl nöqtə real nəticə daxil edilmiş fənləri göstərir.
           </p>
         </div>
         <div class="relative sm:w-64">
@@ -734,22 +790,22 @@ service cloud.firestore {
     </div>
   </div>
 
-  <!-- MODAL 3: İdarəetmə (İndekslər və Fənlər) -->
+  <!-- MODAL 3: İdarəetmə (Paralellər və Fənlər) -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
     <div class="bg-cardDark border border-borderDark rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-borderDark flex items-center justify-between">
         <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-sky-400"></i> Sinif İndeksləri və Fənlər
+          <i class="fa-solid fa-sliders text-sky-400"></i> Sinif Paralelləri və Fənlər
         </h3>
         <button data-close="settingsModal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
-        <!-- İndekslər -->
+        <!-- Paralellər -->
         <div class="space-y-2.5">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">İndekslər</h4>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Paralellər</h4>
           <div id="parallelsList" class="flex flex-wrap gap-1.5"></div>
           <div class="flex gap-2">
-            <input id="newParallelInput" type="text" maxlength="3" placeholder="Yeni indeks (məs: F, G, Ə)"
+            <input id="newParallelInput" type="text" maxlength="3" placeholder="Yeni paralel (məs: F, G, Ə)"
               class="flex-1 bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-sm text-white uppercase outline-none" />
             <button id="btnAddParallel" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold">Əlavə et</button>
           </div>
@@ -900,7 +956,7 @@ service cloud.firestore {
     let unsubscribeUsers = null;
     let listenersRole = null;
     let usersList = [];
-    let roster = [];            // { u: UTİS, n: ad, g: sinif, p: indeks }
+    let roster = [];            // { u: UTİS, n: ad, g: sinif, p: paralel }
     let unsubscribeRoster = null;
     const scoreDrafts = new Map(); // yazılıb, hələ saxlanmamış ballar
     let pendingDisplayName = '';
@@ -1257,7 +1313,7 @@ service cloud.firestore {
       gradeEl.value = currentState.grade;
 
       const parallelEl = document.getElementById('selectParallel');
-      parallelEl.innerHTML = appData.parallels.map(p => `<option value="${p}">${p} indeksi</option>`).join('');
+      parallelEl.innerHTML = appData.parallels.map(p => `<option value="${p}">${p} paraleli</option>`).join('');
       parallelEl.value = currentState.parallel;
 
       const subjectEl = document.getElementById('selectSubject');
@@ -1535,7 +1591,7 @@ service cloud.firestore {
           renderSettingsLists();
           renderAll();
           await saveConfigToCloud();
-          showToast(`${val} indeksi silindi`, 'info');
+          showToast(`${val} paraleli silindi`, 'info');
         });
       });
 
@@ -2042,7 +2098,7 @@ service cloud.firestore {
       }
     });
 
-    // İdarəetmə (Yeni İndeks və Yeni Fənn)
+    // İdarəetmə (Yeni Paralel və Yeni Fənn)
     document.getElementById('btnOpenSettings').addEventListener('click', () => {
       renderSettingsLists();
       openModal('settingsModal');
@@ -2053,7 +2109,7 @@ service cloud.firestore {
       const val = document.getElementById('newParallelInput').value.trim().toUpperCase();
       if (!val) return;
       if (appData.parallels.includes(val)) {
-        showToast('Bu indeks artıq mövcuddur', 'error');
+        showToast('Bu paralel artıq mövcuddur', 'error');
         return;
       }
       appData.parallels.push(val);
@@ -2063,9 +2119,9 @@ service cloud.firestore {
       renderAll();
       if (currentUser && db) {
         await saveConfigToCloud();
-        showToast(`${val} indeksi əlavə edildi və buludda saxlandı`);
+        showToast(`${val} paraleli əlavə edildi və buludda saxlandı`);
       } else {
-        showToast(`${val} indeksi əlavə edildi (bulud sinxronu üçün Firebase qoşun)`, 'info');
+        showToast(`${val} paraleli əlavə edildi (bulud sinxronu üçün Firebase qoşun)`, 'info');
       }
     });
 
@@ -2097,7 +2153,7 @@ service cloud.firestore {
         showToast('İxrac üçün nəticə yoxdur', 'error');
         return;
       }
-      const header = ['Növ', 'Nömrə', 'Sinif', 'İndeks', 'Fənn', 'UTİS', 'Şagird', 'Bal', 'Qiymət', 'Tarix', 'Qeyd'];
+      const header = ['Növ', 'Nömrə', 'Sinif', 'Paralel', 'Fənn', 'UTİS', 'Şagird', 'Bal', 'Qiymət', 'Tarix', 'Qeyd'];
       const csvRows = [header.join(',')];
       rows.forEach(r => {
         const m = calculateMark(r.score);
@@ -2466,182 +2522,6 @@ service cloud.firestore {
       }
     }
 
-    // ---------- Excel-dən yükləmə: bal və qiymət avtomatik hesablanır ----------
-    const normHead = (v) => String(v ?? '').trim().toLocaleLowerCase('az').replace(/ı/g, 'i').replace(/\s+/g, ' ');
-
-    function parseScoreRows(rows) {
-      const h = rows.findIndex((r) => r.some((c) => /^(utis|şagird|ad|ad soyad|soyad,? ad.*)/.test(normHead(c))));
-      if (h < 0) return null;
-      const head = rows[h].map(normHead);
-      const utisCol = head.findIndex((c) => c.startsWith('utis'));
-      const nameCol = head.findIndex((c) => /^(şagird|ad|soyad)/.test(c));
-      const totalCol = head.findIndex((c) => /^(bal|yekun|cəmi?)( bal)?$/.test(c));
-      const taskCols = head.map((c, i) => (/^(t|tapşiriq|sual)? ?\.?\d{1,2}$/.test(c) ? i : -1)).filter((i) => i >= 0);
-      if (totalCol < 0 && !taskCols.length) return null;
-      const num = (v) => Number(String(v).trim().replace(',', '.'));
-      return rows.slice(h + 1).map((r) => {
-        const cell = (i) => (i < 0 ? '' : String(r[i] ?? '').trim());
-        let raw = cell(totalCol);
-        if (raw === '') {
-          const parts = taskCols.map(cell).filter((v) => v !== '');
-          if (parts.length) raw = String(parts.reduce((a, v) => a + num(v), 0));
-        }
-        return { utis: cell(utisCol), name: cell(nameCol), score: raw === '' ? '' : Math.round(num(raw)) };
-      }).filter((x) => (x.utis || x.name) && x.score !== '');
-    }
-
-    byId('btnExcelImport').addEventListener('click', () => {
-      if (!['KSQ', 'BSQ'].includes(currentState.mode)) { showToast('Əvvəlcə KSQ və ya BSQ seçin', 'error'); return; }
-      if (!window.XLSX) { showToast('Excel modulu yüklənməyib, internet bağlantısını yoxlayın', 'error'); return; }
-      byId('excelFileInput').click();
-    });
-
-    byId('excelFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      e.target.value = '';
-      if (!file) return;
-      try {
-        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-        const grid = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
-        if (import16(grid)) return;
-        const rows = parseScoreRows(grid);
-        if (!rows) { showToast('Sütunlar tapılmadı: UTİS və ya Şagird, üstəgəl Bal və ya 1, 2, 3...', 'error'); return; }
-        const list = classRoster();
-        const saved = appData.results.filter((r) => r.type === currentState.mode && Number(r.num) === Number(currentState.num)
-          && Number(r.grade) === Number(currentState.grade) && r.parallel === currentState.parallel && r.subject === currentState.subject);
-        const entries = new Map();
-        let unknown = 0, exists = 0, bad = 0;
-        for (const x of rows) {
-          const s = list.find((p) => x.utis && p.u === x.utis) || (x.name && findInClass(x.name));
-          if (!s || !list.includes(s)) { unknown++; continue; }
-          if (!(x.score >= 0 && x.score <= 100)) { bad++; continue; }
-          if (saved.some((r) => (r.utis ? r.utis === s.u : r.student === s.n))) { exists++; continue; }
-          entries.set(s, { s, value: String(x.score) });
-        }
-        const info = `${currentState.grade}${currentState.parallel}, ${currentState.subject}, ${currentState.mode} №${currentState.num}\n`
-          + `Yazılacaq: ${entries.size}\nArtıq balı var (dəyişmir): ${exists}\nSinifdə tapılmadı: ${unknown}\nSəhv bal: ${bad}`;
-        if (!entries.size) { alert(info); return; }
-        const preview = [...entries.values()].slice(0, 10).map((x) => `${x.s.n}: ${x.value} bal, qiymət ${calculateMark(x.value)}`).join('\n');
-        if (confirm(`${info}\n\n${preview}${entries.size > 10 ? '\n...' : ''}\n\nYadda saxlanılsın?`)) await saveScores([...entries.values()]);
-      } catch (err) {
-        console.error(err);
-        showToast('Excel faylı oxunmadı', 'error');
-      }
-    });
-
-    byId('btnExcelTemplate').addEventListener('click', () => {
-      if (!window.XLSX) { showToast('Excel modulu yüklənməyib', 'error'); return; }
-      const data = [['UTİS', 'Şagird', 'Bal'], ...classRoster().map((s) => [s.u, s.n, ''])];
-      const ws = XLSX.utils.aoa_to_sheet(data);
-      ws['!cols'] = [{ wch: 12 }, { wch: 42 }, { wch: 8 }];
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Ballar');
-      XLSX.writeFile(wb, `Sablon_${currentState.grade}${currentState.parallel}.xlsx`);
-    });
-
-    // ---------- 16 suallıq KSQ: sual üzrə hesablama və təhlil ----------
-    let qW = [4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 9, 9, 10];
-    let qRows = []; // { s, a: [16] }
-    const qMax = (i) => (i < 13 ? 1 : qW[i]);
-    const qPts = (a, i) => (a[i] === '' ? 0 : i < 13 ? a[i] * qW[i] : a[i]);
-    const qTotal = (a) => (a.every((v) => v === '') ? '' : a.reduce((t, v, i) => t + qPts(a, i), 0));
-    const sameExam = (r) => r.type === currentState.mode && Number(r.num) === Number(currentState.num)
-      && Number(r.grade) === Number(currentState.grade) && r.parallel === currentState.parallel && r.subject === currentState.subject;
-    const resultOf = (s) => appData.results.find((r) => sameExam(r) && (r.utis ? r.utis === s.u : r.student === s.n));
-
-    const qBox = document.createElement('div');
-    qBox.style.cssText = 'display:none;position:fixed;inset:0;z-index:45;overflow:auto;background:#0b0e14;color:#e2e8f0;padding:12px;font-size:13px';
-    document.body.appendChild(qBox);
-
-    function open16() {
-      if (!['KSQ', 'BSQ'].includes(currentState.mode)) { showToast('Əvvəlcə KSQ və ya BSQ seçin', 'error'); return false; }
-      qRows = classRoster().map((s) => ({ s, a: resultOf(s)?.q?.slice() || Array(16).fill('') }));
-      const inp = 'style="width:38px;background:#151a24;border:1px solid #334155;border-radius:4px;text-align:center;color:#fff"';
-      qBox.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
-          <b>${currentState.grade}${escapeHtml(currentState.parallel)} • ${escapeHtml(currentState.subject)} • ${currentState.mode} №${currentState.num}</b>
-          <button data-q="save" style="background:#059669;padding:6px 12px;border-radius:8px">Yadda saxla</button>
-          <button data-q="close" style="background:#334155;padding:6px 12px;border-radius:8px">Bağla</button></div>
-        <p>1–13-cü suallar: düzgün 1, səhv 0. 14–16-cı suallar: toplanan bal. Cavabsız xana boş qalır.</p>
-        <div style="overflow-x:auto"><table style="border-collapse:collapse;white-space:nowrap">
-          <tr><th>Şagird</th>${qW.map((w, i) => `<th>${i + 1}<br><small>${w} bal</small></th>`).join('')}<th>Bal</th><th>Qiymət</th></tr>
-          ${qRows.map((r, n) => `<tr><td style="padding:2px 6px">${escapeHtml(r.s.n)}</td>${r.a.map((v, i) => `<td><input ${inp} inputmode="numeric" data-n="${n}" data-i="${i}" value="${v}"></td>`).join('')}<td id="qt${n}" style="padding:0 8px"></td><td id="qm${n}" style="text-align:center"></td></tr>`).join('')}
-        </table></div><div id="qStats"></div>`;
-      qBox.style.display = 'block';
-      calc16();
-      return true;
-    }
-
-    function calc16() {
-      qRows.forEach((r, n) => {
-        const t = qTotal(r.a);
-        byId('qt' + n).textContent = t;
-        byId('qm' + n).textContent = t === '' ? '' : calculateMark(t);
-      });
-      const done = qRows.map((r) => ({ n: r.s.n, a: r.a, t: qTotal(r.a) })).filter((x) => x.t !== '');
-      const k = done.length;
-      const pct = (x) => (k ? Math.round((x / k) * 1000) / 10 : 0);
-      const marks = [5, 4, 3, 2].map((m) => [m, done.filter((x) => calculateMark(x.t) === m).length]);
-      const bar = (label, p, text) => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:70px">${label}</span><div style="flex:1;max-width:420px;background:#1e293b"><div style="width:${p}%;height:14px;background:#38bdf8"></div></div><span>${text}</span></div>`;
-      const stats = [['Şagird sayı', qRows.length], ['İştirak edən', k], ['İştirak etməyən', qRows.length - k],
-        ['Orta bal', k ? (done.reduce((t, x) => t + x.t, 0) / k).toFixed(1) : 0],
-        ['Ən yüksək', k ? Math.max(...done.map((x) => x.t)) : 0], ['Ən aşağı', k ? Math.min(...done.map((x) => x.t)) : 0],
-        ['Keyfiyyət (4 və 5)', pct(marks[0][1] + marks[1][1]) + '%'], ['Mənimsəmə (3, 4, 5)', pct(k - marks[3][1]) + '%']];
-      const risk = done.filter((x) => x.t <= 30);
-      byId('qStats').innerHTML = `<h3><br><b>Sinfin təhlili</b></h3>${stats.map(([a, b]) => `<div>${a}: <b>${b}</b></div>`).join('')}
-        <h3><br><b>Qiymət bölgüsü</b></h3>${marks.map(([m, c]) => bar('Qiymət ' + m, pct(c), `${c} nəfər (${pct(c)}%)`)).join('')}
-        <h3><br><b>Suallar üzrə mənimsəmə</b></h3>${qW.map((w, i) => {
-          const p = pct(done.reduce((t, x) => t + qPts(x.a, i), 0) / w);
-          return bar('Sual ' + (i + 1), p, p + '%');
-        }).join('')}
-        <h3><br><b>Risk qrupu (0–30 bal)</b></h3>${risk.map((x) => `<div>${escapeHtml(x.n)}: ${x.t} bal</div>`).join('') || 'Yoxdur'}`;
-    }
-
-    function import16(grid) {
-      const h = grid.findIndex((r) => [1, 14, 16].every((q) => r.some((c) => String(c).trim() === String(q))) && r.some((c) => normHead(c).startsWith('şagird')));
-      if (h < 0) return false;
-      const head = grid[h].map((c) => String(c).trim());
-      const cols = Array.from({ length: 16 }, (_, i) => head.indexOf(String(i + 1)));
-      const nameCol = head.findIndex((c) => normHead(c).startsWith('şagird'));
-      if (cols.includes(-1) || !open16()) return true;
-      let unknown = 0, bad = 0;
-      for (const row of grid.slice(h + 1)) {
-        const name = String(row[nameCol] ?? '').trim();
-        const raw = cols.map((c) => String(row[c] ?? '').trim().replace(',', '.'));
-        if (!name || raw.every((v) => v === '')) continue;
-        const r = qRows.find((x) => x.s === findInClass(name));
-        if (!r) { unknown++; continue; }
-        r.a = raw.map((v, i) => {
-          if (v === '') return '';
-          if (Number(v) >= 0 && Number(v) <= qMax(i)) return Number(v);
-          bad++; return '';
-        });
-      }
-      qRows.forEach((r, n) => r.a.forEach((v, i) => { qBox.querySelector(`[data-n="${n}"][data-i="${i}"]`).value = v; }));
-      calc16();
-      alert(`Excel oxundu. Sinifdə tapılmayan ad: ${unknown}. Səhv xana: ${bad}. Yoxlayıb “Yadda saxla” basın.`);
-      return true;
-    }
-
-    byId('btnKsq16').addEventListener('click', open16);
-    qBox.addEventListener('input', (e) => {
-      const { n, i } = e.target.dataset;
-      if (n === undefined) return;
-      let v = e.target.value.trim().replace(',', '.');
-      if (v !== '' && !(Number(v) >= 0 && Number(v) <= qMax(Number(i)))) { v = ''; e.target.value = ''; }
-      qRows[n].a[i] = v === '' ? '' : Number(v);
-      calc16();
-    });
-    qBox.addEventListener('click', async (e) => {
-      const act = e.target.dataset.q;
-      if (act === 'close') qBox.style.display = 'none';
-      if (act !== 'save') return;
-      const idOf = (s) => encodeURIComponent([currentState.mode, currentState.num, currentState.grade, currentState.parallel, currentState.subject, s.u || s.n].join('_'));
-      const filled = qRows.filter((r) => qTotal(r.a) !== '');
-      const ok = filled.filter((r) => !resultOf(r.s) || resultOf(r.s).id === idOf(r.s));
-      if (ok.length < filled.length) alert(`${filled.length - ok.length} şagirdin balı əvvəlcədən başqa üsulla yazılıb, dəyişdirilmədi.`);
-      if (ok.length) await saveScores(ok.map((r) => ({ s: r.s, value: String(Math.round(qTotal(r.a))), q: r.a })));
-    });
-
     const pendingByKey = new Map(); // cədvəldəki balsız şagirdlər
     const draftEntries = () => [...pendingByKey].filter(([k]) => scoreDrafts.get(k)).map(([k, s]) => ({ s, value: scoreDrafts.get(k) }));
     byId('resultsTableBody').addEventListener('input', (e) => {
@@ -2786,7 +2666,7 @@ service cloud.firestore {
       updateTrashBadge();
 
       const canWrite = active && currentState.mode !== 'LINKS' && canEditSubject(currentState.subject);
-      ['btnAddResult', 'btnBulkAdd', 'btnEmptyAddFirst'].forEach((id) => {
+      ['btnAddResult', 'btnBulkAdd', 'btnEmptyAddFirst', 'btnKsq16', 'btnExcelImport'].forEach((id) => {
         byId(id).style.display = canWrite ? '' : 'none';
       });
 
@@ -3036,6 +2916,179 @@ service cloud.firestore {
       renderNewUserSubjects();
       renderUsersModal();
       openModal('usersModal');
+    });
+
+    // ---------- Excel-dən yükləmə ----------
+    const normHead = (v) => String(v ?? '').trim().toLocaleLowerCase('az').replace(/ı/g, 'i').replace(/\s+/g, ' ');
+    const sameExam = (r) => r.type === currentState.mode && Number(r.num) === Number(currentState.num)
+      && Number(r.grade) === Number(currentState.grade) && r.parallel === currentState.parallel && r.subject === currentState.subject;
+    const resultOf = (s) => appData.results.find((r) => sameExam(r) && (r.utis ? r.utis === s.u : r.student === s.n));
+
+    function parseScoreRows(rows) {
+      const h = rows.findIndex((r) => r.some((c) => /^(utis|şagird|ad|ad soyad|soyad,? ad.*)/.test(normHead(c))));
+      if (h < 0) return null;
+      const head = rows[h].map(normHead);
+      const utisCol = head.findIndex((c) => c.startsWith('utis'));
+      const nameCol = head.findIndex((c) => /^(şagird|ad|soyad)/.test(c));
+      const totalCol = head.findIndex((c) => /^(bal|yekun|cəmi?)( bal)?$/.test(c));
+      const taskCols = head.map((c, i) => (/^(t|tapşiriq|sual)? ?\.?\d{1,2}$/.test(c) ? i : -1)).filter((i) => i >= 0);
+      if (totalCol < 0 && !taskCols.length) return null;
+      const num = (v) => Number(String(v).trim().replace(',', '.'));
+      return rows.slice(h + 1).map((r) => {
+        const cell = (i) => (i < 0 ? '' : String(r[i] ?? '').trim());
+        let raw = cell(totalCol);
+        if (raw === '') {
+          const parts = taskCols.map(cell).filter((v) => v !== '');
+          if (parts.length) raw = String(parts.reduce((a, v) => a + num(v), 0));
+        }
+        return { utis: cell(utisCol), name: cell(nameCol), score: raw === '' ? '' : Math.round(num(raw)) };
+      }).filter((x) => (x.utis || x.name) && x.score !== '');
+    }
+
+    byId('btnExcelImport').addEventListener('click', () => {
+      if (!['KSQ', 'BSQ'].includes(currentState.mode)) { showToast('Əvvəlcə KSQ və ya BSQ seçin', 'error'); return; }
+      if (!window.XLSX) { showToast('Excel modulu yüklənməyib, internet bağlantısını yoxlayın', 'error'); return; }
+      byId('excelFileInput').click();
+    });
+
+    byId('excelFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const grid = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+        if (import16(grid)) return;
+        const rows = parseScoreRows(grid);
+        if (!rows) { showToast('Sütunlar tapılmadı: UTİS və ya Şagird, üstəgəl Bal və ya 1, 2, 3...', 'error'); return; }
+        const list = classRoster();
+        const entries = new Map();
+        let unknown = 0, exists = 0, bad = 0;
+        for (const x of rows) {
+          const s = list.find((p) => x.utis && p.u === x.utis) || (x.name && findInClass(x.name));
+          if (!s || !list.includes(s)) { unknown++; continue; }
+          if (!(x.score >= 0 && x.score <= 100)) { bad++; continue; }
+          if (resultOf(s)) { exists++; continue; }
+          entries.set(s, { s, value: String(x.score) });
+        }
+        const info = `${currentState.grade}${currentState.parallel}, ${currentState.subject}, ${currentState.mode} №${currentState.num}\n`
+          + `Yazılacaq: ${entries.size}\nArtıq balı var (dəyişmir): ${exists}\nSinifdə tapılmadı: ${unknown}\nSəhv bal: ${bad}`;
+        if (!entries.size) { alert(info); return; }
+        const preview = [...entries.values()].slice(0, 10).map((x) => `${x.s.n}: ${x.value} bal, qiymət ${calculateMark(x.value)}`).join('\n');
+        if (confirm(`${info}\n\n${preview}${entries.size > 10 ? '\n...' : ''}\n\nYadda saxlanılsın?`)) await saveScores([...entries.values()]);
+      } catch (err) {
+        console.error(err);
+        showToast('Excel faylı oxunmadı', 'error');
+      }
+    });
+
+    byId('btnExcelTemplate').addEventListener('click', () => {
+      if (!window.XLSX) { showToast('Excel modulu yüklənməyib', 'error'); return; }
+      const data = [['UTİS', 'Şagird', 'Bal'], ...classRoster().map((s) => [s.u, s.n, ''])];
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      ws['!cols'] = [{ wch: 12 }, { wch: 42 }, { wch: 8 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Ballar');
+      XLSX.writeFile(wb, `Sablon_${currentState.grade}${currentState.parallel}.xlsx`);
+    });
+
+    // ---------- 16 suallıq hesablama ----------
+    const qW = [4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 9, 9, 10];
+    let qRows = [];
+    const qMax = (i) => (i < 13 ? 1 : qW[i]);
+    const qPts = (a, i) => (a[i] === '' ? 0 : i < 13 ? a[i] * qW[i] : a[i]);
+    const qTotal = (a) => (a.every((v) => v === '') ? '' : a.reduce((t, v, i) => t + qPts(a, i), 0));
+    const qBox = document.createElement('div');
+    qBox.style.cssText = 'display:none;position:fixed;inset:0;z-index:45;overflow:auto;background:#0b0e14;color:#e2e8f0;padding:12px;font-size:13px';
+    document.body.appendChild(qBox);
+
+    function open16() {
+      if (!['KSQ', 'BSQ'].includes(currentState.mode)) { showToast('Əvvəlcə KSQ və ya BSQ seçin', 'error'); return false; }
+      qRows = classRoster().map((s) => ({ s, a: resultOf(s)?.q?.slice() || Array(16).fill('') }));
+      const inp = 'style="width:38px;background:#151a24;border:1px solid #334155;border-radius:4px;text-align:center;color:#fff"';
+      qBox.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <b>${currentState.grade}${escapeHtml(currentState.parallel)} • ${escapeHtml(currentState.subject)} • ${currentState.mode} №${currentState.num}</b>
+          <button data-q="save" style="background:#059669;padding:6px 12px;border-radius:8px">Yadda saxla</button>
+          <button data-q="close" style="background:#334155;padding:6px 12px;border-radius:8px">Bağla</button></div>
+        <p>1–13-cü suallar: düzgün 1, səhv 0. 14–16-cı suallar: toplanan bal. Cavabsız xana boş qalır.</p>
+        <div style="overflow-x:auto"><table style="border-collapse:collapse;white-space:nowrap">
+          <tr><th>Şagird</th>${qW.map((w, i) => `<th>${i + 1}<br><small>${w} bal</small></th>`).join('')}<th>Bal</th><th>Qiymət</th></tr>
+          ${qRows.map((r, n) => `<tr><td style="padding:2px 6px">${escapeHtml(r.s.n)}</td>${r.a.map((v, i) => `<td><input ${inp} inputmode="numeric" data-n="${n}" data-i="${i}" value="${v}"></td>`).join('')}<td id="qt${n}" style="padding:0 8px"></td><td id="qm${n}" style="text-align:center"></td></tr>`).join('')}
+        </table></div><div id="qStats"></div>`;
+      qBox.style.display = 'block';
+      calc16();
+      return true;
+    }
+
+    function calc16() {
+      qRows.forEach((r, n) => {
+        const t = qTotal(r.a);
+        byId('qt' + n).textContent = t;
+        byId('qm' + n).textContent = t === '' ? '' : calculateMark(t);
+      });
+      const done = qRows.map((r) => ({ n: r.s.n, a: r.a, t: qTotal(r.a) })).filter((x) => x.t !== '');
+      const k = done.length;
+      const pct = (x) => (k ? Math.round((x / k) * 1000) / 10 : 0);
+      const marks = [5, 4, 3, 2].map((m) => [m, done.filter((x) => calculateMark(x.t) === m).length]);
+      const bar = (label, p, text) => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:70px">${label}</span><div style="flex:1;max-width:420px;background:#1e293b"><div style="width:${p}%;height:14px;background:#38bdf8"></div></div><span>${text}</span></div>`;
+      const stats = [['Şagird sayı', qRows.length], ['İştirak edən', k], ['İştirak etməyən', qRows.length - k],
+        ['Orta bal', k ? (done.reduce((t, x) => t + x.t, 0) / k).toFixed(1) : 0],
+        ['Ən yüksək', k ? Math.max(...done.map((x) => x.t)) : 0], ['Ən aşağı', k ? Math.min(...done.map((x) => x.t)) : 0],
+        ['Keyfiyyət (4 və 5)', pct(marks[0][1] + marks[1][1]) + '%'], ['Mənimsəmə (3, 4, 5)', pct(k - marks[3][1]) + '%']];
+      const risk = done.filter((x) => x.t <= 30);
+      byId('qStats').innerHTML = `<h3><br><b>Sinfin təhlili</b></h3>${stats.map(([a, b]) => `<div>${a}: <b>${b}</b></div>`).join('')}
+        <h3><br><b>Qiymət bölgüsü</b></h3>${marks.map(([m, c]) => bar('Qiymət ' + m, pct(c), `${c} nəfər (${pct(c)}%)`)).join('')}
+        <h3><br><b>Suallar üzrə mənimsəmə</b></h3>${qW.map((w, i) => {
+          const p = pct(done.reduce((t, x) => t + qPts(x.a, i), 0) / w);
+          return bar('Sual ' + (i + 1), p, p + '%');
+        }).join('')}
+        <h3><br><b>Risk qrupu (0–30 bal)</b></h3>${risk.map((x) => `<div>${escapeHtml(x.n)}: ${x.t} bal</div>`).join('') || 'Yoxdur'}`;
+    }
+
+    function import16(grid) {
+      const h = grid.findIndex((r) => [1, 14, 16].every((q) => r.some((c) => String(c).trim() === String(q))) && r.some((c) => normHead(c).startsWith('şagird')));
+      if (h < 0) return false;
+      const head = grid[h].map((c) => String(c).trim());
+      const cols = Array.from({ length: 16 }, (_, i) => head.indexOf(String(i + 1)));
+      const nameCol = head.findIndex((c) => normHead(c).startsWith('şagird'));
+      if (cols.includes(-1) || !open16()) return true;
+      let unknown = 0, bad = 0;
+      for (const row of grid.slice(h + 1)) {
+        const name = String(row[nameCol] ?? '').trim();
+        const raw = cols.map((c) => String(row[c] ?? '').trim().replace(',', '.'));
+        if (!name || raw.every((v) => v === '')) continue;
+        const r = qRows.find((x) => x.s === findInClass(name));
+        if (!r) { unknown++; continue; }
+        r.a = raw.map((v, i) => {
+          if (v === '') return '';
+          if (Number(v) >= 0 && Number(v) <= qMax(i)) return Number(v);
+          bad++; return '';
+        });
+      }
+      qRows.forEach((r, n) => r.a.forEach((v, i) => { qBox.querySelector(`[data-n="${n}"][data-i="${i}"]`).value = v; }));
+      calc16();
+      alert(`Excel oxundu. Sinifdə tapılmayan ad: ${unknown}. Səhv xana: ${bad}. Yoxlayıb “Yadda saxla” basın.`);
+      return true;
+    }
+
+    byId('btnKsq16').addEventListener('click', open16);
+    qBox.addEventListener('input', (e) => {
+      const { n, i } = e.target.dataset;
+      if (n === undefined) return;
+      let v = e.target.value.trim().replace(',', '.');
+      if (v !== '' && !(Number(v) >= 0 && Number(v) <= qMax(Number(i)))) { v = ''; e.target.value = ''; }
+      qRows[n].a[i] = v === '' ? '' : Number(v);
+      calc16();
+    });
+    qBox.addEventListener('click', async (e) => {
+      const act = e.target.dataset.q;
+      if (act === 'close') qBox.style.display = 'none';
+      if (act !== 'save') return;
+      const idOf = (s) => encodeURIComponent([currentState.mode, currentState.num, currentState.grade, currentState.parallel, currentState.subject, s.u || s.n].join('_'));
+      const filled = qRows.filter((r) => qTotal(r.a) !== '');
+      const ok = filled.filter((r) => !resultOf(r.s) || resultOf(r.s).id === idOf(r.s));
+      if (ok.length < filled.length) alert(`${filled.length - ok.length} şagirdin balı əvvəlcədən başqa üsulla yazılıb, dəyişdirilmədi.`);
+      if (ok.length) await saveScores(ok.map((r) => ({ s: r.s, value: String(Math.round(qTotal(r.a))), q: r.a })));
     });
 
     // =========================================================
