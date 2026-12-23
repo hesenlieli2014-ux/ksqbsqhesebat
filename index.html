@@ -204,7 +204,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
           <button id="btnExportJSON" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-download w-4 text-center text-slate-400"></i>Ehtiyat nüsxə (JSON)</button>
             <button id="btnImportJSONTrigger" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-upload w-4 text-center text-slate-400"></i>Nüsxədən bərpa et</button>
             <div class="my-1 border-t border-borderDark"></div>
-            <button id="btnOpenSettings" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-gear w-4 text-center text-slate-400"></i>Fənn və paralellər</button>
+            <button id="btnOpenSettings" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-gear w-4 text-center text-slate-400"></i>Fənn və indekslər</button>
             <button id="btnOpenFirebaseModal" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-database w-4 text-center text-slate-400"></i><span id="headerFirebaseBtnText">Firebase</span></button>
         </details>
           <div style="border-top:1px solid #262c3d;margin-top:4px;padding-top:4px"><button id="btnSignOut" style="display:none" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-4 text-center text-red-400"></i>Çıxış</button></div>
@@ -265,10 +265,10 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
             </select>
           </div>
 
-          <!-- Paralel seçimi -->
+          <!-- İndeks seçimi -->
           <div>
             <label for="selectParallel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-              Paralel
+              İndeks
             </label>
             <select id="selectParallel" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none transition-colors">
             </select>
@@ -474,7 +474,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
             <i class="fa-solid fa-sitemap text-sky-400"></i> Bütün Linklər Kataloqu (Link Ağacı)
           </h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            2-ci sinifdən 11-ci sinfə qədər bütün sinif, paralel və fənlər üzrə hazır paylaşım linkləri. Yaşıl nöqtə real nəticə daxil edilmiş fənləri göstərir.
+            2-ci sinifdən 11-ci sinfə qədər bütün sinif, indeks və fənlər üzrə hazır paylaşım linkləri. Yaşıl nöqtə real nəticə daxil edilmiş fənləri göstərir.
           </p>
         </div>
         <div class="relative sm:w-64">
@@ -777,22 +777,22 @@ service cloud.firestore {
     </div>
   </div>
 
-  <!-- MODAL 3: İdarəetmə (Paralellər və Fənlər) -->
+  <!-- MODAL 3: İdarəetmə (İndekslər və Fənlər) -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
     <div class="bg-cardDark border border-borderDark rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-borderDark flex items-center justify-between">
         <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-sky-400"></i> Sinif Paralelləri və Fənlər
+          <i class="fa-solid fa-sliders text-sky-400"></i> Sinif İndeksləri və Fənlər
         </h3>
         <button data-close="settingsModal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
-        <!-- Paralellər -->
+        <!-- İndekslər -->
         <div class="space-y-2.5">
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Paralellər</h4>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">İndekslər</h4>
           <div id="parallelsList" class="flex flex-wrap gap-1.5"></div>
           <div class="flex gap-2">
-            <input id="newParallelInput" type="text" maxlength="3" placeholder="Yeni paralel (məs: F, G, Ə)"
+            <input id="newParallelInput" type="text" maxlength="3" placeholder="Yeni indeks (məs: F, G, Ə)"
               class="flex-1 bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-sm text-white uppercase outline-none" />
             <button id="btnAddParallel" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold">Əlavə et</button>
           </div>
@@ -943,7 +943,7 @@ service cloud.firestore {
     let unsubscribeUsers = null;
     let listenersRole = null;
     let usersList = [];
-    let roster = [];            // { u: UTİS, n: ad, g: sinif, p: paralel }
+    let roster = [];            // { u: UTİS, n: ad, g: sinif, p: indeks }
     let unsubscribeRoster = null;
     const scoreDrafts = new Map(); // yazılıb, hələ saxlanmamış ballar
     let pendingDisplayName = '';
@@ -1300,7 +1300,7 @@ service cloud.firestore {
       gradeEl.value = currentState.grade;
 
       const parallelEl = document.getElementById('selectParallel');
-      parallelEl.innerHTML = appData.parallels.map(p => `<option value="${p}">${p} paraleli</option>`).join('');
+      parallelEl.innerHTML = appData.parallels.map(p => `<option value="${p}">${p} indeksi</option>`).join('');
       parallelEl.value = currentState.parallel;
 
       const subjectEl = document.getElementById('selectSubject');
@@ -1578,7 +1578,7 @@ service cloud.firestore {
           renderSettingsLists();
           renderAll();
           await saveConfigToCloud();
-          showToast(`${val} paraleli silindi`, 'info');
+          showToast(`${val} indeksi silindi`, 'info');
         });
       });
 
@@ -2085,7 +2085,7 @@ service cloud.firestore {
       }
     });
 
-    // İdarəetmə (Yeni Paralel və Yeni Fənn)
+    // İdarəetmə (Yeni İndeks və Yeni Fənn)
     document.getElementById('btnOpenSettings').addEventListener('click', () => {
       renderSettingsLists();
       openModal('settingsModal');
@@ -2096,7 +2096,7 @@ service cloud.firestore {
       const val = document.getElementById('newParallelInput').value.trim().toUpperCase();
       if (!val) return;
       if (appData.parallels.includes(val)) {
-        showToast('Bu paralel artıq mövcuddur', 'error');
+        showToast('Bu indeks artıq mövcuddur', 'error');
         return;
       }
       appData.parallels.push(val);
@@ -2106,9 +2106,9 @@ service cloud.firestore {
       renderAll();
       if (currentUser && db) {
         await saveConfigToCloud();
-        showToast(`${val} paraleli əlavə edildi və buludda saxlandı`);
+        showToast(`${val} indeksi əlavə edildi və buludda saxlandı`);
       } else {
-        showToast(`${val} paraleli əlavə edildi (bulud sinxronu üçün Firebase qoşun)`, 'info');
+        showToast(`${val} indeksi əlavə edildi (bulud sinxronu üçün Firebase qoşun)`, 'info');
       }
     });
 
@@ -2140,7 +2140,7 @@ service cloud.firestore {
         showToast('İxrac üçün nəticə yoxdur', 'error');
         return;
       }
-      const header = ['Növ', 'Nömrə', 'Sinif', 'Paralel', 'Fənn', 'UTİS', 'Şagird', 'Bal', 'Qiymət', 'Tarix', 'Qeyd'];
+      const header = ['Növ', 'Nömrə', 'Sinif', 'İndeks', 'Fənn', 'UTİS', 'Şagird', 'Bal', 'Qiymət', 'Tarix', 'Qeyd'];
       const csvRows = [header.join(',')];
       rows.forEach(r => {
         const m = calculateMark(r.score);
