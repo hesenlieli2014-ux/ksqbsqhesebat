@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html lang="az" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Məktəb KSQ & BSQ Hesabat Sistemi — Real-Vaxt</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      background-color: #0b0e14;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0e14; }
+    ::-webkit-scrollbar-thumb { background: #262c3d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b425c; }
+
+    /* Çap / PDF stilləri */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .card-print {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+      }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #cbd5e1 !important; color: #000 !important; padding: 6px !important; }
+      .text-slate-400, .text-slate-300, .text-slate-500 { color: #334155 !important; }
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-3{left:.75rem}.right-0{right:0}.right-5{right:1.25rem}.top-0{top:0}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.order-1{order:1}.order-2{order:2}.order-3{order:3}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:.25rem}.mb-1,.my-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-36{max-height:9rem}.max-h-80{max-height:20rem}.max-h-\[80vh\]{max-height:80vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-16{width:4rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-60{width:15rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-\[180px\]{max-width:180px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-borderDark\/60>:not([hidden])~:not([hidden]){border-color:rgba(38,44,61,.6)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-xl{border-top-left-radius:.75rem;border-top-right-radius:.75rem}.border{border-width:1px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-borderDark{--tw-border-opacity:1;border-color:rgb(38 44 61/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113/var(--tw-border-opacity,1))}.border-red-500\/30{border-color:rgba(239,68,68,.3)}.border-red-500\/40{border-color:rgba(239,68,68,.4)}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-\[\#0b0e14\]{--tw-bg-opacity:1;background-color:rgb(11 14 20/var(--tw-bg-opacity,1))}.bg-\[\#0b0e14\]\/40{background-color:rgba(11,14,20,.4)}.bg-\[\#0b0e14\]\/60{background-color:rgba(11,14,20,.6)}.bg-\[\#0b0e14\]\/90{background-color:rgba(11,14,20,.9)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-cardDark{--tw-bg-opacity:1;background-color:rgb(21 25 35/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-purple-500\/20{background-color:rgba(168,85,247,.2)}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234/var(--tw-bg-opacity,1))}.bg-red-400{--tw-bg-opacity:1;background-color:rgb(248 113 113/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-red-500\/15{background-color:rgba(239,68,68,.15)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-sky-500\/20{background-color:rgba(14,165,233,.2)}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-500\/15{--tw-gradient-from:rgba(245,158,11,.15) var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgba(14,165,233,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-indigo-500{--tw-gradient-to:rgba(99,102,241,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#6366f1 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-orange-500\/10{--tw-gradient-to:rgba(249,115,22,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(249,115,22,.1) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-orange-500{--tw-gradient-to:#f97316 var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-sky-500\/15{--tw-gradient-to:rgba(14,165,233,.15) var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pl-8{padding-left:2rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-40{opacity:.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-amber-500\/25{--tw-shadow-color:rgba(245,158,11,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-amber-500\/5{--tw-shadow-color:rgba(245,158,11,.05);--tw-shadow:var(--tw-shadow-colored)}.shadow-black\/20{--tw-shadow-color:rgba(0,0,0,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-black\/50{--tw-shadow-color:rgba(0,0,0,.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/20{--tw-shadow-color:rgba(16,185,129,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-purple-500\/20{--tw-shadow-color:rgba(168,85,247,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-sky-500\/20{--tw-shadow-color:rgba(14,165,233,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-sky-500\/25{--tw-shadow-color:rgba(14,165,233,.25);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.selection\:bg-sky-500\/30 ::-moz-selection{background-color:rgba(14,165,233,.3)}.selection\:bg-sky-500\/30 ::selection{background-color:rgba(14,165,233,.3)}.selection\:text-sky-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.selection\:text-sky-200 ::selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.selection\:bg-sky-500\/30::-moz-selection{background-color:rgba(14,165,233,.3)}.selection\:bg-sky-500\/30::selection{background-color:rgba(14,165,233,.3)}.selection\:text-sky-200::-moz-selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.selection\:text-sky-200::selection{--tw-text-opacity:1;color:rgb(186 230 253/var(--tw-text-opacity,1))}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.hover\:bg-black\/20:hover{background-color:rgba(0,0,0,.2)}.hover\:bg-cardHover:hover{--tw-bg-opacity:1;background-color:rgb(29 34 48/var(--tw-bg-opacity,1))}.hover\:bg-cardHover\/50:hover{background-color:rgba(29,34,48,.5)}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500\/25:hover{background-color:rgba(16,185,129,.25)}.hover\:bg-purple-500:hover{--tw-bg-opacity:1;background-color:rgb(168 85 247/var(--tw-bg-opacity,1))}.hover\:bg-purple-500\/25:hover{background-color:rgba(168,85,247,.25)}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.hover\:bg-red-500\/15:hover{background-color:rgba(239,68,68,.15)}.hover\:bg-red-500\/20:hover{background-color:rgba(239,68,68,.2)}.hover\:bg-sky-400:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.hover\:bg-sky-500\/15:hover{background-color:rgba(14,165,233,.15)}.hover\:bg-sky-500\/25:hover{background-color:rgba(14,165,233,.25)}.hover\:from-amber-400:hover{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:from-emerald-400:hover{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgba(52,211,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.hover\:to-orange-400:hover{--tw-gradient-to:#fb923c var(--tw-gradient-to-position)}.hover\:to-teal-400:hover{--tw-gradient-to:#2dd4bf var(--tw-gradient-to-position)}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-purple-500:focus{--tw-border-opacity:1;border-color:rgb(168 85 247/var(--tw-border-opacity,1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:order-2{order:2}.sm\:order-3{order:3}.sm\:w-56{width:14rem}.sm\:w-64{width:16rem}.sm\:w-auto{width:auto}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-4{gap:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-end{align-items:flex-end}.lg\:px-8{padding-left:2rem;padding-right:2rem}}.\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker{display:none}</style>
+<style>
+#syncStatusBadge.text-emerald-300, #btnEmptyAddFirst, #filterMark, #tableSubtitle, footer,
+section:has(#gradeChartContainer), section:has(#statTotal) i { display:none !important; }
+section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:none !important; }
+</style>
+
+  <style>
+    /* ===== Giriş / rollar / silinənlər üçün əlavə stillər ===== */
+    .kx-gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(1200px 600px at 50% -10%,rgba(14,165,233,.14),transparent),#0b0e14;overflow-y:auto}
+    .kx-gate.kx-hide{display:none}
+    .kx-card{width:100%;max-width:400px;background:#151923;border:1px solid #262c3d;border-radius:16px;padding:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.6)}
+    .kx-logo{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#6366f1,#9333ea);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+    .kx-h{text-align:center;font-size:17px;font-weight:700;color:#fff;margin-bottom:4px}
+    .kx-sub{text-align:center;font-size:12px;color:#94a3b8}
+    .kx-tabs{display:flex;gap:4px;background:#0b0e14;border:1px solid #262c3d;border-radius:12px;padding:4px;margin:14px 0 4px}
+    .kx-tab{flex:1;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:600;color:#94a3b8;cursor:pointer}
+    .kx-tab-on{background:#0ea5e9;color:#fff}
+    .kx-label{display:block;font-size:12px;font-weight:500;color:#94a3b8;margin:12px 0 4px}
+    .kx-input{width:100%;background:#0b0e14;border:1px solid #262c3d;border-radius:12px;padding:10px 14px;color:#fff;font-size:14px;outline:none}
+    .kx-input:focus{border-color:#0ea5e9}
+    .kx-btn{padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid transparent}
+    .kx-btn:disabled{opacity:.5;cursor:default}
+    .kx-btn-block{width:100%;margin-top:16px}
+    .kx-btn-primary{background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff}
+    .kx-btn-ghost{background:#0b0e14;border-color:#262c3d;color:#cbd5e1}
+    .kx-btn-danger{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+    .kx-btn-ok{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.4);color:#6ee7b7}
+    .kx-btn-sm{padding:6px 12px;font-size:12px;border-radius:10px}
+    .kx-link{background:none;color:#38bdf8;font-size:12px;margin-top:12px;display:block;width:100%;text-align:center;cursor:pointer}
+    .kx-msg{display:none;margin-top:12px;padding:9px 12px;border-radius:10px;font-size:12px;border:1px solid}
+    .kx-msg-err{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+    .kx-msg-ok{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#6ee7b7}
+    .kx-note{font-size:11px;color:#64748b;margin-top:10px;text-align:center}
+    .kx-role{display:none;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;border:1px solid}
+    .kx-role-admin{background:rgba(168,85,247,.15);color:#d8b4fe;border-color:rgba(168,85,247,.35)}
+    .kx-role-teacher{background:rgba(14,165,233,.15);color:#7dd3fc;border-color:rgba(14,165,233,.35)}
+    .kx-role-viewer{background:rgba(148,163,184,.15);color:#cbd5e1;border-color:rgba(148,163,184,.35)}
+    .kx-menu-user{padding:8px 12px 10px;border-bottom:1px solid #262c3d;margin-bottom:4px;display:flex;flex-direction:column;font-size:12px;color:#94a3b8}
+    .kx-menu-user strong{color:#fff;font-size:13px}
+    .kx-count{margin-left:auto;background:#ef4444;color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 7px}
+    .kx-modal-card{background:#151923;border:1px solid #262c3d;border-radius:16px;width:100%;max-width:680px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,.6)}
+    .kx-modal-head{padding:16px 20px;border-bottom:1px solid #262c3d;display:flex;justify-content:space-between;align-items:center}
+    .kx-modal-head h3{color:#fff;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+    .kx-modal-body{padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+    .kx-box{background:#0b0e14;border:1px solid #262c3d;border-radius:12px;padding:12px}
+    .kx-title-sm{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8}
+    .kx-user-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .kx-user-name{color:#fff;font-weight:600;font-size:13px}
+    .kx-user-mail{color:#94a3b8;font-size:11px;word-break:break-all}
+    .kx-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+    .kx-sel{width:auto;flex:1;min-width:130px;padding:7px 10px;font-size:12px}
+    .kx-subjects{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .kx-chk{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#cbd5e1;background:#151923;border:1px solid #262c3d;border-radius:8px;padding:4px 8px;cursor:pointer}
+    .kx-status{font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+    .kx-status-active{background:rgba(16,185,129,.15);color:#6ee7b7;border-color:rgba(16,185,129,.35)}
+    .kx-status-pending{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+    .kx-status-disabled{background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.35)}
+    .kx-chip{font-size:10px;background:#262c3d;color:#cbd5e1;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:600}
+    .kx-trow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+    .kx-empty{text-align:center;color:#94a3b8;font-size:13px;padding:24px 8px}
+    .kx-find{position:relative;margin-bottom:16px}
+    .kx-find-list{display:none;margin-top:6px;max-height:320px;overflow-y:auto;background:#0b0e14;border:1px solid #262c3d;border-radius:12px}
+    .kx-find-item{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;text-align:left;font-size:13px;color:#fff;border-bottom:1px solid #262c3d}
+    .kx-find-item:hover,.kx-find-item:focus{background:#1d2230}
+    .kx-find-meta{color:#94a3b8;font-size:11px;white-space:nowrap}
+    .kx-score{width:76px;padding:6px 8px;text-align:center}
+    .kx-utis{display:block;font-size:11px;font-weight:400;color:#94a3b8}
+    @media print{ .kx-gate{display:none !important} }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Giriş Qapısı (login / qeydiyyat / təsdiq gözləmə) -->
+  <div id="authGate" class="kx-gate no-print">
+    <div class="kx-card">
+      <div class="kx-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+      <h2 class="kx-h">KSQ &amp; BSQ Hesabat Sistemi</h2>
+
+      <div id="gateLoading" class="kx-sub" style="margin-top:12px">Yüklənir...</div>
+
+      <div id="gateForm" style="display:none">
+        <div class="kx-tabs">
+          <button type="button" id="tabLogin" class="kx-tab kx-tab-on">Daxil ol</button>
+          <button type="button" id="tabRegister" class="kx-tab">Qeydiyyat</button>
+        </div>
+        <form id="authForm">
+          <div id="authNameWrap" style="display:none">
+            <label class="kx-label" for="authName">Ad və soyad</label>
+            <input id="authName" class="kx-input" type="text" autocomplete="name" placeholder="Məsələn: Əliyev Murad" />
+          </div>
+          <label class="kx-label" for="authEmail">E-poçt</label>
+          <input id="authEmail" class="kx-input" type="email" autocomplete="username" placeholder="ad@mektebi.az" required />
+          <label class="kx-label" for="authPassword">Şifrə</label>
+          <input id="authPassword" class="kx-input" type="password" autocomplete="current-password" placeholder="Ən azı 6 simvol" required />
+          <div id="gateMsgBox" class="kx-msg"></div>
+          <button id="btnAuthSubmit" type="submit" class="kx-btn kx-btn-primary kx-btn-block">Daxil ol</button>
+        </form>
+        <button type="button" id="btnForgotPassword" class="kx-link">Şifrəni unutmusunuz?</button>
+        <p id="authRegisterNote" class="kx-note" style="display:none">Qeydiyyatdan sonra hesabınızı administrator təsdiq etməlidir. Təsdiqdən sonra yalnız baxış hüququ verilir.</p>
+      </div>
+
+      <div id="gateMessage" style="display:none;text-align:center">
+        <h3 id="gateMsgTitle" class="kx-h" style="margin-top:16px"></h3>
+        <p id="gateMsgText" class="kx-sub" style="line-height:1.5"></p>
+        <button type="button" id="gateSignOut" class="kx-btn kx-btn-ghost kx-btn-block">Çıxış</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Toast Bildiriş Pəncərəsi -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print pointer-events-none"></div>
+
+  <!-- Üst Başlıq (Header) -->
+  <header class="sticky top-0 z-30 bg-[#0b0e14]/90 backdrop-blur-md border-b border-borderDark no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="order-1 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+          <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
+              KSQ & BSQ Hesabat Sistemi
+            </h1>
+            <span id="roleBadge" class="kx-role" style="display:none"></span>
+            <span id="syncStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              Qoşulur...
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KSQ / BSQ / Müqayisə / Linklər Kataloqu Tabları -->
+      <nav class="order-3 sm:order-2 w-full sm:w-auto justify-between flex items-center bg-cardDark p-1 rounded-xl border border-borderDark overflow-x-auto max-w-full">
+        <button data-mode="KSQ" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check text-[11px]"></i> KSQ
+        </button>
+        <button data-mode="BSQ" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+          <i class="fa-solid fa-award text-[11px]"></i> BSQ
+        </button>
+        <button data-mode="ALL" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+          <i class="fa-solid fa-scale-balanced text-[11px]"></i> Müqayisə
+        </button>
+        <span hidden><button data-mode="LINKS" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+          <i class="fa-solid fa-sitemap text-[11px]"></i> Linklər
+        </button></span>
+      </nav>
+
+            <details id="moreMenu" class="relative order-2 sm:order-3">
+          <div id="menuUserInfo" class="kx-menu-user" style="display:none"></div>
+          <button id="btnOpenTrash" style="display:none" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-trash-can-arrow-up w-4 text-center text-amber-400"></i>Silinənlər<span id="trashCount" class="kx-count" style="display:none">0</span></button>
+        <summary aria-label="Menyu" class="list-none [&::-webkit-details-marker]:hidden cursor-pointer w-10 h-10 rounded-xl bg-cardDark hover:bg-cardHover border border-borderDark text-slate-300 flex items-center justify-center"><i class="fa-solid fa-bars"></i></summary>
+        <div class="absolute right-0 mt-2 w-60 p-1.5 rounded-xl bg-cardDark border border-borderDark shadow-2xl shadow-black/50">
+            <button type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3" onclick="document.querySelector('[data-mode=LINKS]').click()"><i class="fa-solid fa-sitemap w-4 text-center text-slate-400"></i>Linklər</button>
+            <button id="btnCopyShareLink" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-link w-4 text-center text-slate-400"></i>Linki kopyala</button>
+            <button id="btnPrintPDF" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-print w-4 text-center text-slate-400"></i>Çap / PDF</button>
+            <button id="btnExportCSV" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-file-csv w-4 text-center text-slate-400"></i>CSV ixrac</button>
+            <details id="adminMenu">
+            <summary class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3" style="cursor:pointer;list-style:none"><i class="fa-solid fa-screwdriver-wrench w-4 text-center text-slate-400"></i>Administrator</summary>
+<div class="my-1 border-t border-borderDark"></div>
+            <button id="btnOpenUsers" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-users-gear w-4 text-center text-sky-400"></i>İstifadəçilər və Rollar</button>
+          <button id="btnExportJSON" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-download w-4 text-center text-slate-400"></i>Ehtiyat nüsxə (JSON)</button>
+            <button id="btnImportJSONTrigger" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-upload w-4 text-center text-slate-400"></i>Nüsxədən bərpa et</button>
+            <div class="my-1 border-t border-borderDark"></div>
+            <button id="btnOpenSettings" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-gear w-4 text-center text-slate-400"></i>Fənn və paralellər</button>
+            <button id="btnOpenFirebaseModal" type="button" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-database w-4 text-center text-slate-400"></i><span id="headerFirebaseBtnText">Firebase</span></button>
+        </details>
+          <div style="border-top:1px solid #262c3d;margin-top:4px;padding-top:4px"><button id="btnSignOut" style="display:none" class="w-full px-3 py-2.5 rounded-lg hover:bg-cardHover text-left text-sm text-slate-200 flex items-center gap-3"><i class="fa-solid fa-right-from-bracket w-4 text-center text-red-400"></i>Çıxış</button></div>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <!-- Firebase Konfiqurasiyası Xəbərdarlıq Banneri (Yalnız bağlantı kəsilərsə görünür) -->
+  <div id="configMissingBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 no-print">
+    <div class="bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-sky-500/15 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg shadow-amber-500/5">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+          <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-white">Real-vaxt bulud bazası hələ qoşulmayıb</h2>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-semibold">ADDIM 1</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Məlumatların bütün cihazlarda real-vaxt sinxronlaşması və saxlanılması üçün <strong class="text-white">Firebase Konfiqurasiyasını</strong> əlavə edin. (İstəsəniz hazırda JSON ehtiyat nüsxəsi ilə də işləyə və ya dərhal Firebase qoşa bilərsiniz.)
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="btnBannerOpenFirebase" class="w-full md:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2 active:scale-95">
+          <i class="fa-solid fa-plug-circle-plus"></i> Firebase Konfiqurasiyasını Əlavə Et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Çap Başlığı (Yalnız PDF/Çap zamanı görünür) -->
+  <div class="hidden print-only max-w-7xl mx-auto px-6 pt-6 pb-2 border-b border-slate-300 mb-4">
+    <h1 class="text-2xl font-bold text-black">Məktəb Üzrə Summativ Qiymətləndirmə Hesabatı</h1>
+    <p id="printSubtitle" class="text-sm text-slate-600 mt-1"></p>
+  </div>
+
+  <!-- Əsas Məzmun -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Filtrlər Paneli -->
+    <section id="filtersSection" class="bg-cardDark border border-borderDark rounded-2xl p-4 sm:p-5 shadow-xl shadow-black/20 no-print">
+      <div id="findWrap" class="kx-find" style="display:none">
+        <label class="kx-label" for="findStudent" style="margin-top:0">Şagird axtarışı (UTİS kodu, ad və ya soyad)</label>
+        <input id="findStudent" class="kx-input" type="search" autocomplete="off" placeholder="Məsələn: 4486827 və ya Ağayev" />
+        <div id="findList" class="kx-find-list"></div>
+      </div>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
+          <!-- Sinif seçimi -->
+          <div>
+            <label for="selectGrade" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Sinif (2–11)
+            </label>
+            <select id="selectGrade" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none transition-colors">
+            </select>
+          </div>
+
+          <!-- Paralel seçimi -->
+          <div>
+            <label for="selectParallel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Paralel
+            </label>
+            <select id="selectParallel" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none transition-colors">
+            </select>
+          </div>
+
+          <!-- Fənn seçimi -->
+          <div>
+            <label for="selectSubject" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Fənn
+            </label>
+            <select id="selectSubject" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none transition-colors">
+            </select>
+          </div>
+
+          <!-- KSQ / BSQ № seçimi -->
+          <div id="assessmentNumWrapper">
+            <label for="selectNum" id="labelNum" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              KSQ Nömrəsi
+            </label>
+            <select id="selectNum" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none transition-colors">
+            </select>
+          </div>
+        </div>
+
+        <!-- Əsas Əməliyyat Düymələri -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnAddResult" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-sm font-semibold shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+            <i class="fa-solid fa-plus"></i> Şagird əlavə et
+          </button>
+          <button id="btnBulkAdd" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 text-sm font-semibold transition-all flex items-center justify-center gap-2 active:scale-95">
+            <i class="fa-solid fa-users-viewfinder"></i> Bütün sinfi əlavə et
+          </button>
+          <button id="btnKsq16" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-sm font-semibold">16 sual üzrə hesablama</button>
+          <button id="btnExcelImport" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-file-excel"></i> Excel yüklə</button>
+          <button id="btnExcelTemplate" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i> Excel şablonu</button>
+          <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+        </div>
+      </div>
+
+      <span id="currentHashDisplay" class="hidden"></span>
+      <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+    </section>
+
+    <!-- GÖRÜNÜŞ 1: Hesabat & Statistika -->
+    <div id="dashboardView" class="space-y-6">
+      <!-- KPI Kartları -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-cardDark card-print border border-borderDark rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400">Ümumi Şagird</p>
+            <p id="statTotal" class="text-2xl sm:text-3xl font-bold text-white mt-1.5">0</p>
+            <p id="statScopeLabel" class="text-[11px] text-slate-500 mt-1">-</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+        </div>
+
+        <div class="bg-cardDark card-print border border-borderDark rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400">Orta Bal</p>
+            <p id="statAvg" class="text-2xl sm:text-3xl font-bold text-sky-400 mt-1.5">0.0</p>
+            <p class="text-[11px] text-slate-500 mt-1">Maksimum 100 baldan</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+        </div>
+
+        <div class="bg-cardDark card-print border border-borderDark rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400">Keyfiyyət (%)</p>
+            <p id="statQuality" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1.5">0%</p>
+            <p class="text-[11px] text-slate-500 mt-1">4 və 5 qiyməti alanlar</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i class="fa-solid fa-star"></i>
+          </div>
+        </div>
+
+        <div class="bg-cardDark card-print border border-borderDark rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400">Müvəffəqiyyət (%)</p>
+            <p id="statSuccess" class="text-2xl sm:text-3xl font-bold text-purple-400 mt-1.5">0%</p>
+            <p class="text-[11px] text-slate-500 mt-1">3, 4 və 5 qiyməti alanlar</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- KSQ vs BSQ Müqayisə Paneli (Yalnız Müqayisə tabında görünür) -->
+      <section id="comparisonSummary" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-cardDark card-print border border-sky-500/30 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider">KSQ Orta Nəticə</span>
+            <p id="cmpKsqAvg" class="text-2xl font-bold text-white mt-1">0.0 bal</p>
+            <p id="cmpKsqCount" class="text-xs text-slate-400 mt-0.5">0 şagird qeydi</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+        </div>
+        <div class="bg-cardDark card-print border border-purple-500/30 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-semibold text-purple-400 uppercase tracking-wider">BSQ Orta Nəticə</span>
+            <p id="cmpBsqAvg" class="text-2xl font-bold text-white mt-1">0.0 bal</p>
+            <p id="cmpBsqCount" class="text-xs text-slate-400 mt-0.5">0 şagird qeydi</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-award"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Qiymət Bölgüsü Qrafiki -->
+      <section class="bg-cardDark card-print border border-borderDark rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-chart-column text-sky-400"></i> Qiymət Bölgüsü Diaqramı
+          </h2>
+          <div class="flex items-center gap-3 text-[11px] text-slate-400">
+            <span>"2": 0–30</span>
+            <span>"3": 31–60</span>
+            <span>"4": 61–80</span>
+            <span>"5": 81–100</span>
+          </div>
+        </div>
+        <div id="gradeChartContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- JS ilə doldurulur -->
+        </div>
+      </section>
+
+      <!-- Nəticələr Cədvəli -->
+      <section class="bg-cardDark card-print border border-borderDark rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-borderDark flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 id="tableTitle" class="text-sm sm:text-base font-bold text-white">Nəticələr Cədvəli</h2>
+            <p id="tableSubtitle" class="text-xs text-slate-400 mt-0.5">Seçilmiş sinif və fənn üzrə real şagird nəticələri</p>
+          </div>
+          <!-- Axtarış və Qiymət Filtri -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="relative flex-1 sm:w-56">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+              <input id="searchStudent" type="text" placeholder="Ad və ya UTİS..."
+                class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl pl-8 pr-3 py-2 text-xs sm:text-sm text-white outline-none transition-colors" />
+            </div>
+            <select id="filterMark" class="bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+              <option value="ALL">Bütün qiymətlər</option>
+              <option value="5">Qiymət: 5</option>
+              <option value="4">Qiymət: 4</option>
+              <option value="3">Qiymət: 3</option>
+              <option value="2">Qiymət: 2</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="saveAllWrap" class="no-print" style="display:none;justify-content:flex-end;padding:10px 16px">
+          <button type="button" id="btnSaveAll" class="kx-btn kx-btn-ok kx-btn-sm"><i class="fa-solid fa-floppy-disk"></i> Yazılan balları yadda saxla</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#0b0e14]/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400 border-b border-borderDark">
+                <th class="py-3 px-4 w-12">#</th>
+                <th class="py-3 px-4">Şagirdin Adı, Soyadı</th>
+                <th class="py-3 px-4">Növ</th>
+                <th class="py-3 px-4 text-center">Bal</th>
+                <th class="py-3 px-4 text-center">Qiymət</th>
+                <th class="py-3 px-4">Tarix</th>
+                <th class="py-3 px-4">Qeyd</th>
+                <th id="thActions" class="py-3 px-4 text-right no-print">Əməliyyat</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody" class="divide-y divide-borderDark/60 text-sm">
+              <!-- JS ilə doldurulur -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Boş vəziyyət (Sıfır saxta məlumat) -->
+        <div id="emptyState" class="hidden py-16 px-4 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-[#0b0e14] border border-borderDark flex items-center justify-center text-slate-500 mb-4">
+            <i class="fa-regular fa-folder-open text-2xl"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Hələ nəticə yoxdur</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-md mx-auto">
+            Yuxarıda sinfi və fənni seçib şagird əlavə edin.
+          </p>
+          <button id="btnEmptyAddFirst" class="mt-5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-sm font-semibold shadow-lg shadow-emerald-500/20 inline-flex items-center gap-2 transition-all active:scale-95 no-print">
+            <i class="fa-solid fa-plus"></i> İlk real nəticəni əlavə et
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- GÖRÜNÜŞ 2: Bütün Linklər Kataloqu -->
+    <div id="linksCatalogView" class="hidden space-y-5">
+      <div class="bg-cardDark border border-borderDark rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-sitemap text-sky-400"></i> Bütün Linklər Kataloqu (Link Ağacı)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            2-ci sinifdən 11-ci sinfə qədər bütün sinif, paralel və fənlər üzrə hazır paylaşım linkləri. Yaşıl nöqtə real nəticə daxil edilmiş fənləri göstərir.
+          </p>
+        </div>
+        <div class="relative sm:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+          <input id="searchCatalog" type="text" placeholder="Sinif və ya fənn axtar..."
+            class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl pl-8 pr-3 py-2.5 text-sm text-white outline-none" />
+        </div>
+      </div>
+
+      <div id="catalogContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- JS ilə doldurulur -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Alt Məlumat (Footer) -->
+  <footer class="border-t border-borderDark bg-[#0b0e14] py-4 px-4 text-center text-xs text-slate-500 no-print">
+    KSQ & BSQ Hesabat Sistemi • Firebase Konfiqurasiyası ilə bütün cihazlarda real-vaxt sinxronizasiya.
+  </footer>
+
+  <!-- MODAL 0: Firebase Konfiqurasiya Quraşdırıcısı və Təlimat -->
+  <div id="firebaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 no-print">
+    <div class="bg-cardDark border border-borderDark rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-4 border-b border-borderDark flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Firebase Konfiqurasiyası</h3>
+            <p class="text-[11px] text-slate-400">Real-vaxt Firestore bazası üçün konfiqurasiya məlumatlarını daxil edin</p>
+          </div>
+        </div>
+        <button data-close="firebaseModal" class="text-slate-400 hover:text-white p-1.5"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <!-- Modal Tabları: Daxil Et / Addım-addım Təlimat -->
+      <div class="px-5 pt-3 border-b border-borderDark flex gap-2 bg-[#0b0e14]/40 shrink-0">
+        <button id="fbTabConfig" type="button" class="px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-cardDark text-sky-400 border-t border-x border-borderDark">
+          1. Konfiqurasiya Daxil Et
+        </button>
+        <button id="fbTabGuide" type="button" class="px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white">
+          2. Necə Əldə Etməli & Qaydalar
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Tab 1: Konfiqurasiya Formu -->
+        <div id="fbPanelConfig" class="space-y-4">
+          <!-- Rejim seçimi: JSON və ya Fərdi sahələr -->
+          <div class="flex items-center justify-between gap-2 bg-[#0b0e14] p-1 rounded-xl border border-borderDark">
+            <button id="fbModeJsonBtn" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white transition-colors">
+              JSON / Config Obyekti Yapışdır
+            </button>
+            <button id="fbModeFieldsBtn" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+              Fərdi Sahələr (6 parametr)
+            </button>
+          </div>
+
+          <!-- JSON Yapışdırma Bölməsi -->
+          <div id="fbJsonSection" class="space-y-2">
+            <label class="block text-xs font-medium text-slate-300">
+              Firebase Konsoldan kopyaladığınız <code class="text-sky-400">firebaseConfig</code> obyektini və ya JSON-u bura yapışdırın:
+            </label>
+            <textarea id="fbJsonTextarea" rows="8" spellcheck="false"
+              placeholder='{&#10;  "apiKey": "AIzaSy...",&#10;  "authDomain": "mekteb-ksq-bsq.firebaseapp.com",&#10;  "projectId": "mekteb-ksq-bsq",&#10;  "storageBucket": "mekteb-ksq-bsq.appspot.com",&#10;  "messagingSenderId": "1234567890",&#10;  "appId": "1:1234567890:web:abcdef"&#10;}'
+              class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-300 font-mono outline-none"></textarea>
+            <p class="text-[11px] text-slate-500">
+              Qeyd: <code class="text-slate-400">const firebaseConfig = { ... };</code> şəklində yapışdırsanız da avtomatik oxunacaq.
+            </p>
+          </div>
+
+          <!-- Fərdi Sahələr Bölməsi -->
+          <div id="fbFieldsSection" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">apiKey *</label>
+              <input id="fbFieldApiKey" type="text" placeholder="AIzaSy..." class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">authDomain *</label>
+              <input id="fbFieldAuthDomain" type="text" placeholder="project.firebaseapp.com" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">projectId *</label>
+              <input id="fbFieldProjectId" type="text" placeholder="my-school-project" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">storageBucket</label>
+              <input id="fbFieldStorageBucket" type="text" placeholder="project.appspot.com" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">messagingSenderId</label>
+              <input id="fbFieldMessagingSenderId" type="text" placeholder="123456789" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">appId *</label>
+              <input id="fbFieldAppId" type="text" placeholder="1:123456:web:abc123" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-mono outline-none" />
+            </div>
+          </div>
+
+          <!-- Bağlantı Test Nəticəsi Qutusu -->
+          <div id="fbTestResultBox" class="hidden rounded-xl p-3 text-xs border"></div>
+
+          <!-- Əməliyyat Düymələri -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-borderDark">
+            <button id="btnClearFirebaseConfig" type="button" class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-trash-can"></i> Konfiqurasiyanı Sil
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="btnTestFirebaseConn" type="button" class="px-4 py-2 rounded-xl bg-[#0b0e14] hover:bg-cardHover border border-sky-500/40 text-sky-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-wifi"></i> Bağlantını Yoxla
+              </button>
+              <button id="btnSaveFirebaseConfig" type="button" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-500/20 flex items-center gap-1.5">
+                <i class="fa-solid fa-check"></i> Yadda Saxla və Qoşul
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Addım-addım Təlimat (Azərbaycan dilində) -->
+        <div id="fbPanelGuide" class="hidden space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <div class="bg-[#0b0e14] border border-borderDark rounded-xl p-4 space-y-2">
+            <h4 class="font-bold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 text-xs flex items-center justify-center font-bold">1</span>
+              Firebase Layihəsi və Web App Yaratmaq
+            </h4>
+            <p class="text-slate-400">
+              <a href="https://console.firebase.google.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">console.firebase.google.com</a> saytına daxil olun, <strong>"Create a project"</strong> (Layihə yarat) düyməsini sıxın, sonra Web ikonu (<code class="text-sky-300">&lt;/&gt;</code>) seçərək tətbiqi qeydiyyatdan keçirin. Ekranda görünən <code class="text-emerald-300">firebaseConfig</code> məlumatlarını kopyalayıb 1-ci bölməyə yapışdırın.
+            </p>
+          </div>
+
+          <div class="bg-[#0b0e14] border border-borderDark rounded-xl p-4 space-y-2">
+            <h4 class="font-bold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center font-bold">2</span>
+              Firestore Database Yaratmaq və Email/Password Girişini Aktivləşdirmək
+            </h4>
+            <p class="text-slate-400">
+              Sol menyudan <strong>Build → Firestore Database → Create database</strong> seçin. Daha sonra <strong>Build → Authentication → Sign-in method</strong> bölməsindən <strong>Email/Password</strong> giriş üsulunu aktivləşdirin. İstifadəçilər e-poçt və şifrə ilə daxil olacaq (Anonymous artıq lazım deyil).
+            </p>
+          </div>
+
+          <div class="bg-[#0b0e14] border border-borderDark rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center font-bold">3</span>
+                Firestore Security Rules (Qaydalar)
+              </h4>
+              <button id="btnCopyFirestoreRules" type="button" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-semibold flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i> Qaydaları Kopyala
+              </button>
+            </div>
+            <p class="text-slate-400">
+              Firestore bölməsində <strong>Rules</strong> tabına keçin və aşağıdakı qaydaları əlavə edib <strong>Publish</strong> edin:
+            </p>
+            <pre id="firestoreRulesCode" class="bg-cardDark border border-borderDark rounded-xl p-3 text-xs font-mono text-emerald-300 overflow-x-auto">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data {
+
+      function signedIn() { return request.auth != null; }
+      function profilePath() {
+        return /databases/$(database)/documents/artifacts/$(appId)/public/data/users/$(request.auth.uid);
+      }
+      function hasProfile() {
+        return signedIn() &amp;&amp; exists(profilePath())
+          &amp;&amp; get(profilePath()).data.get('status', 'pending') == 'active';
+      }
+      function isAdmin()   { return hasProfile() &amp;&amp; get(profilePath()).data.role == 'admin'; }
+      function isTeacher() { return hasProfile() &amp;&amp; get(profilePath()).data.role == 'teacher'; }
+      function ownSubject(subject) {
+        return isTeacher() &amp;&amp; subject in get(profilePath()).data.get('subjects', []);
+      }
+      function canWrite(subject) { return isAdmin() || ownSubject(subject); }
+
+      match /users/{uid} {
+        allow read: if signedIn() &amp;&amp; (request.auth.uid == uid || isAdmin());
+        allow create: if signedIn() &amp;&amp; (
+          (request.auth.uid == uid &amp;&amp; request.resource.data.role == 'viewer'
+            &amp;&amp; request.resource.data.status == 'pending')
+          || isAdmin());
+        allow update, delete: if isAdmin();
+      }
+
+      match /config/{docId} {
+        allow read: if hasProfile();
+        allow write: if isAdmin();
+      }
+
+      match /results/{id} {
+        allow read: if hasProfile();
+        allow create: if canWrite(request.resource.data.subject);
+        allow update: if canWrite(resource.data.subject) &amp;&amp; canWrite(request.resource.data.subject);
+        allow delete: if canWrite(resource.data.subject);
+      }
+
+
+      match /trash/{id} {
+        allow read: if isAdmin() || isTeacher();
+        allow create: if canWrite(request.resource.data.subject);
+        allow delete: if canWrite(resource.data.subject);
+      }
+    }
+  }
+}</pre>
+          </div>
+
+          <div class="bg-[#0b0e14] border border-borderDark rounded-xl p-4 space-y-2">
+            <h4 class="font-bold text-white flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-bold">4</span>
+              İlk Administratoru Təyin Etmək (bir dəfəlik)
+            </h4>
+            <p class="text-slate-400">
+              Səhifəni açın, <strong>Qeydiyyat</strong> tabından özünüz üçün hesab yaradın. Sonra Firebase Console → <strong>Firestore Database → Data</strong> bölməsində <code class="text-sky-300">artifacts → default-app-id → public → data → users</code> yolundan öz sənədinizi açın və iki sahəni dəyişin: <code class="text-emerald-300">role = "admin"</code> və <code class="text-emerald-300">status = "active"</code>. Səhifəni yeniləyin. Bundan sonra müəllimləri menyudakı <strong>İstifadəçilər və Rollar</strong> bölməsindən yaradın.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Yeni Nəticə / Redaktə -->
+  <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="bg-cardDark border border-borderDark rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderDark flex items-center justify-between">
+        <h3 id="resultModalTitle" class="text-base font-bold text-white">Yeni Nəticə Əlavə Et</h3>
+        <button data-close="resultModal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="resultForm" class="p-5 space-y-4">
+        <input type="hidden" id="editResultId" />
+        <div class="text-xs px-3 py-2 rounded-xl bg-[#0b0e14] border border-borderDark text-slate-300 flex items-center justify-between">
+          <span id="modalScopeInfo">4A • Azərbaycan dili</span>
+          <span id="modalTypeBadge" class="font-semibold text-sky-400">KSQ 1</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Şagirdin Adı və Soyadı *</label>
+          <input id="inputStudentName" list="rosterNames" autocomplete="off" type="text" required placeholder="Məsələn: Əliyev Murad"
+            class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+
+        <datalist id="rosterNames"></datalist>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Bal (0–100) *</label>
+            <input id="inputScore" type="number" min="0" max="100" required placeholder="0-100"
+              class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Avtomatik Qiymət</label>
+            <div id="autoMarkPreview" class="w-full bg-[#0b0e14] border border-borderDark rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-400 text-center">
+              —
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Tarix *</label>
+          <input id="inputDate" type="date" required
+            class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Qeyd (İstəyə bağlı)</label>
+          <input id="inputNote" type="text" placeholder="Məsələn: Yaxşı nəticə..."
+            class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close="resultModal" class="px-4 py-2 rounded-xl bg-[#0b0e14] hover:bg-cardHover border border-borderDark text-slate-300 text-sm font-medium">Ləğv et</button>
+          <button type="submit" id="btnSaveResult" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-semibold shadow-lg shadow-emerald-500/20">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Toplu Əlavə Et -->
+  <div id="bulkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="bg-cardDark border border-borderDark rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderDark flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Toplu Nəticə Əlavə Et</h3>
+        <button data-close="bulkModal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-400">
+          Hər sətirdə <span class="text-sky-300 font-mono">Ad Soyad, Bal</span> və ya <span class="text-sky-300 font-mono">Ad Soyad - Bal</span> formatında daxil edin:
+        </p>
+        <textarea id="bulkTextarea" rows="7" placeholder="Həsənov Tural, 85&#10;Məmmədova Aylin - 92&#10;Qasımov Orxan, 68"
+          class="w-full bg-[#0b0e14] border border-borderDark focus:border-purple-500 rounded-xl p-3.5 text-sm text-white font-mono outline-none"></textarea>
+        <div class="flex items-center gap-3">
+          <label class="text-xs text-slate-400 shrink-0">Tarix:</label>
+          <input id="bulkDate" type="date" class="bg-[#0b0e14] border border-borderDark rounded-xl px-3 py-1.5 text-sm text-white outline-none" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close="bulkModal" class="px-4 py-2 rounded-xl bg-[#0b0e14] hover:bg-cardHover border border-borderDark text-slate-300 text-sm font-medium">Ləğv et</button>
+          <button id="btnConfirmBulk" type="button" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold shadow-lg shadow-purple-500/20">Siyahını əlavə et</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: İdarəetmə (Paralellər və Fənlər) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="bg-cardDark border border-borderDark rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderDark flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-sky-400"></i> Sinif Paralelləri və Fənlər
+        </h3>
+        <button data-close="settingsModal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Paralellər -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Paralellər</h4>
+          <div id="parallelsList" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex gap-2">
+            <input id="newParallelInput" type="text" maxlength="3" placeholder="Yeni paralel (məs: F, G, Ə)"
+              class="flex-1 bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-sm text-white uppercase outline-none" />
+            <button id="btnAddParallel" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold">Əlavə et</button>
+          </div>
+        </div>
+
+        <!-- Fənlər -->
+        <div class="space-y-2.5 pt-4 border-t border-borderDark">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Fənlər</h4>
+          <div id="subjectsList" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+          <div class="flex gap-2">
+            <input id="newSubjectInput" type="text" placeholder="Yeni fənn (məs: Məntiq, Robototexnika)"
+              class="flex-1 bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+            <button id="btnAddSubject" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold">Əlavə et</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Silmə Təsdiq Modalı -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="bg-cardDark border border-borderDark rounded-2xl w-full max-w-sm shadow-2xl p-5 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400">
+        <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-white">Nəticəni silmək istəyirsiniz?</h3>
+        <p id="deleteTargetName" class="text-xs text-slate-400 mt-1"></p>
+        <p class="text-[11px] text-slate-500 mt-1">Silinən nəticəni “Silinənlər” bölməsindən geri qaytarmaq olar.</p>
+      </div>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button data-close="deleteModal" class="flex-1 px-4 py-2 rounded-xl bg-[#0b0e14] border border-borderDark text-slate-300 text-sm font-medium">Ləğv et</button>
+        <button id="btnConfirmDelete" class="flex-1 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold">Bəli, sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: İstifadəçilər (yalnız administrator) -->
+  <div id="usersModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="kx-modal-card">
+      <div class="kx-modal-head">
+        <h3><i class="fa-solid fa-users-gear" style="color:#38bdf8"></i> İstifadəçilər və Rollar</h3>
+        <button data-close="usersModal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="kx-modal-body">
+        <div class="kx-box">
+          <div class="kx-title-sm">Yeni istifadəçi yarat (müəllim / administrator / baxış)</div>
+          <div class="kx-row">
+            <input id="newUserName" class="kx-input kx-sel" type="text" placeholder="Ad və soyad" />
+            <input id="newUserEmail" class="kx-input kx-sel" type="email" placeholder="E-poçt" />
+          </div>
+          <div class="kx-row">
+            <input id="newUserPassword" class="kx-input kx-sel" type="text" placeholder="İlkin şifrə (min. 6 simvol)" />
+            <select id="newUserRole" class="kx-input kx-sel">
+              <option value="teacher">Müəllim (yalnız öz fənni)</option>
+              <option value="viewer">Baxış (şagird / valideyn)</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          <div id="newUserSubjects" class="kx-subjects"></div>
+          <div class="kx-row">
+            <button id="btnCreateUser" type="button" class="kx-btn kx-btn-primary kx-btn-sm"><i class="fa-solid fa-user-plus"></i> İstifadəçi yarat</button>
+          </div>
+        </div>
+        <div class="kx-title-sm">Mövcud hesablar</div>
+        <div id="usersList" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Silinənlər (geri qaytarma) -->
+  <div id="trashModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+    <div class="kx-modal-card">
+      <div class="kx-modal-head">
+        <h3><i class="fa-solid fa-trash-can-arrow-up" style="color:#fbbf24"></i> Silinənlər</h3>
+        <button data-close="trashModal" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="kx-modal-body">
+        <p class="kx-sub" style="text-align:left">Silinən nəticələr burada saxlanılır. “Geri qaytar” nəticəni əvvəlki yerinə qaytarır, “Birdəfəlik sil” isə tamamilə silir.</p>
+        <div id="trashList" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="roster.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Firebase Modulu və Tətbiq Məntiqi -->
+  <script type="module">
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. STANDART KONFİQURASİYA VƏ VƏZİYYƏT (SIFIR SAXTA DATA)
+    // =========================================================
+    const DEFAULT_GRADES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    const DEFAULT_PARALLELS = ['A', 'B', 'C', 'Ç', 'D', 'E', 'F'];
+    const DEFAULT_SUBJECTS = [
+      'Azərbaycan dili', 'Ədəbiyyat', 'Riyaziyyat', 'Xarici dil (İngilis dili)',
+      'Rus dili', 'Tarix', 'Azərbaycan tarixi', 'Coğrafiya',
+      'Biologiya', 'Fizika', 'Kimya', 'İnformatika',
+      'Həyat bilgisi', 'Texnologiya', 'Təsviri incəsənət', 'Musiqi', 'Fiziki tərbiyə'
+    ];
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDHi2c3Tkh4HMSJTvhRf4l4UYE22_ZmEOo",
+      authDomain: "ksqbsq-cf40a.firebaseapp.com",
+      projectId: "ksqbsq-cf40a",
+      storageBucket: "ksqbsq-cf40a.firebasestorage.app",
+      messagingSenderId: "859224291059",
+      appId: "1:859224291059:web:9c6d2f2dc4450bf1cba986",
+      measurementId: "G-MZP81WSFJR"
+    };
+
+    const FB_CONFIG_STORAGE_KEY = 'school_ksq_bsq_firebase_config_v1';
+
+    let appData = {
+      parallels: [...DEFAULT_PARALLELS],
+      subjects: [...DEFAULT_SUBJECTS],
+      results: [], // Tamamilə boş başlayır — yalnız real məlumatlar saxlanılır
+      trash: [] // Silinənlər (geri qaytarıla bilər)
+    };
+
+    let currentState = {
+      mode: 'KSQ', // 'KSQ' | 'BSQ' | 'ALL' | 'LINKS'
+      grade: 4,
+      parallel: 'A',
+      subject: 'Riyaziyyat',
+      num: 1,
+      search: '',
+      markFilter: 'ALL'
+    };
+
+    let fbApp = null;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeConfig = null;
+    let unsubscribeResults = null;
+    let unsubscribeAuth = null;
+    let deleteTargetId = null;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    let currentProfile = null;
+    let unsubscribeProfile = null;
+    let unsubscribeTrash = null;
+    let unsubscribeUsers = null;
+    let listenersRole = null;
+    let usersList = [];
+    let roster = [];            // { u: UTİS, n: ad, g: sinif, p: paralel }
+    let unsubscribeRoster = null;
+    const scoreDrafts = new Map(); // yazılıb, hələ saxlanmamış ballar
+    let pendingDisplayName = '';
+
+    const dataPath = (...parts) => ['artifacts', appId, 'public', 'data', ...parts];
+    const isAdmin = () => !!currentProfile && currentProfile.status === 'active' && currentProfile.role === 'admin';
+    const isTeacher = () => !!currentProfile && currentProfile.status === 'active' && currentProfile.role === 'teacher';
+    function canEditSubject(subject) {
+      if (isAdmin()) return true;
+      if (isTeacher()) return Array.isArray(currentProfile.subjects) && currentProfile.subjects.includes(subject);
+      return false;
+    }
+
+    // Qiymət hesablama: 0-30=2, 31-60=3, 61-80=4, 81-100=5
+    function calculateMark(score) {
+      const s = Number(score);
+      if (s <= 30) return 2;
+      if (s <= 60) return 3;
+      if (s <= 80) return 4;
+      return 5;
+    }
+
+    function getMarkBadgeClass(mark) {
+      if (mark === 5) return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+      if (mark === 4) return 'bg-sky-500/15 text-sky-400 border-sky-500/30';
+      if (mark === 3) return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+      return 'bg-red-500/15 text-red-400 border-red-500/30';
+    }
+
+    function setSyncStatus(state, text) {
+      const badge = document.getElementById('syncStatusBadge');
+      const banner = document.getElementById('configMissingBanner');
+      const headerBtnText = document.getElementById('headerFirebaseBtnText');
+
+      if (state === 'live') {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${text}`;
+        banner.classList.add('hidden');
+        headerBtnText.textContent = 'Firebase Aktiv';
+      } else if (state === 'error') {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/15 text-red-300 border border-red-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>${text}`;
+        headerBtnText.textContent = 'Firebase Xətası';
+      } else if (state === 'missing') {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${text}`;
+        banner.classList.remove('hidden');
+        headerBtnText.textContent = 'Konfiqurasiya Əlavə Et';
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>${text}`;
+      }
+    }
+
+    function showToast(message, type = 'success', action = null) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 border-red-400 text-white'
+        : type === 'info'
+        ? 'bg-sky-600 border-sky-400 text-white'
+        : 'bg-emerald-600 border-emerald-400 text-white';
+      const icon = type === 'error' ? 'fa-circle-xmark' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${colors}`;
+      el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+
+      const remove = () => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      };
+
+      if (action) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = action.label;
+        btn.style.cssText = 'margin-left:8px;padding:2px 10px;border-radius:8px;background:rgba(255,255,255,.25);font-weight:700;';
+        btn.addEventListener('click', () => { btn.disabled = true; remove(); action.onClick(); });
+        el.appendChild(btn);
+      }
+
+      container.appendChild(el);
+      setTimeout(remove, action ? 9000 : 2800);
+    }
+
+    function copyTextToClipboard(text, msg = 'Kopyalandı!') {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+        showToast(msg, 'info');
+      } catch (e) {
+        showToast('Kopyalama zamanı xəta baş verdi', 'error');
+      }
+    }
+
+    // =========================================================
+    // 2. FIREBASE KONFİQURASİYA OXUMA, PARSE VƏ BAĞLANTI
+    // =========================================================
+    function loadSavedFirebaseConfig() {
+      // 1) Mühit dəyişəni varsa onu yoxla
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const envCfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          if (envCfg && envCfg.apiKey && envCfg.projectId) {
+            return { config: envCfg, source: 'env' };
+          }
+        } catch (_) {}
+      }
+      // 2) localStorage-da saxlanmış xüsusi konfiqurasiyanı yoxla
+      try {
+        const saved = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { config: parsed, source: 'localStorage' };
+          }
+        }
+      } catch (_) {}
+      // 3) Standart quraşdırılmış real Firebase konfiqurasiyasını qaytar
+      return { config: DEFAULT_FIREBASE_CONFIG, source: 'default' };
+    }
+
+    function parseFirebaseConfigInput(rawText) {
+      let cleaned = rawText.trim();
+      if (!cleaned) throw new Error('Konfiqurasiya mətni boşdur.');
+
+      // "const firebaseConfig = { ... };" və ya "export const firebaseConfig = { ... }" formatını təmizlə
+      cleaned = cleaned
+        .replace(/^\s*(?:export\s+)?(?:const|let|var)\s+\w+\s*=\s*/i, '')
+        .replace(/;\s*$/, '')
+        .trim();
+
+      let obj = null;
+      try {
+        obj = JSON.parse(cleaned);
+      } catch (_) {
+        // JS obyekt literalsini təhlükəsiz şəkildə JSON-a çevir (tək dırnaq və açarsız açarlar üçün)
+        const jsonLike = cleaned
+          .replace(/\/\/.*$/gm, '')
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, str) => `"${str.replace(/"/g, '\\"')}"`)
+          .replace(/,\s*([}\]])/g, '$1');
+        obj = JSON.parse(jsonLike);
+      }
+
+      if (!obj || typeof obj !== 'object') {
+        throw new Error('Etibarlı obyekt tapılmadı.');
+      }
+      if (!obj.apiKey || !obj.projectId) {
+        throw new Error('Məcburi sahələr çatışmır: "apiKey" və "projectId" mütləqdir.');
+      }
+
+      return {
+        apiKey: String(obj.apiKey).trim(),
+        authDomain: obj.authDomain ? String(obj.authDomain).trim() : `${String(obj.projectId).trim()}.firebaseapp.com`,
+        projectId: String(obj.projectId).trim(),
+        storageBucket: obj.storageBucket ? String(obj.storageBucket).trim() : `${String(obj.projectId).trim()}.appspot.com`,
+        messagingSenderId: obj.messagingSenderId ? String(obj.messagingSenderId).trim() : '',
+        appId: obj.appId ? String(obj.appId).trim() : ''
+      };
+    }
+
+    function getConfigFromModalInputs() {
+      if (!isFieldsMode) {
+        return parseFirebaseConfigInput(document.getElementById('fbJsonTextarea').value);
+      }
+      const apiKey = document.getElementById('fbFieldApiKey').value.trim();
+      const authDomain = document.getElementById('fbFieldAuthDomain').value.trim();
+      const projectId = document.getElementById('fbFieldProjectId').value.trim();
+      const storageBucket = document.getElementById('fbFieldStorageBucket').value.trim();
+      const messagingSenderId = document.getElementById('fbFieldMessagingSenderId').value.trim();
+      const appIdVal = document.getElementById('fbFieldAppId').value.trim();
+
+      if (!apiKey || !projectId) {
+        throw new Error('Zəhmət olmasa heç olmasa "apiKey" və "projectId" sahələrini doldurun.');
+      }
+
+      return {
+        apiKey,
+        authDomain: authDomain || `${projectId}.firebaseapp.com`,
+        projectId,
+        storageBucket: storageBucket || `${projectId}.appspot.com`,
+        messagingSenderId,
+        appId: appIdVal
+      };
+    }
+
+    async function cleanupListeners() {
+      if (typeof unsubscribeAuth === 'function') {
+        try { unsubscribeAuth(); } catch (_) {}
+        unsubscribeAuth = null;
+      }
+      if (typeof unsubscribeProfile === 'function') {
+        try { unsubscribeProfile(); } catch (_) {}
+        unsubscribeProfile = null;
+      }
+      stopDataListeners();
+      currentUser = null;
+      currentProfile = null;
+      appData.results = [];
+      appData.trash = [];
+      usersList = [];
+      db = null;
+      auth = null;
+      hideGate();
+      if (fbApp) {
+        try { await deleteApp(fbApp); } catch (_) {}
+        fbApp = null;
+      }
+      applyRoleUI();
+    }
+
+    async function connectFirebase(config) {
+      await cleanupListeners();
+      setSyncStatus('connecting', 'Qoşulur...');
+
+      try {
+        fbApp = initializeApp(config, 'school_ksq_bsq_app_' + Date.now());
+        db = getFirestore(fbApp);
+        auth = getAuth(fbApp);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        }
+
+        showGate('loading');
+        unsubscribeAuth = onAuthStateChanged(auth, onAuthChanged);
+        return { ok: true };
+      } catch (err) {
+        console.error('Firebase bağlantı xətası:', err);
+        setSyncStatus('error', 'Bağlantı xətası');
+        hideGate();
+        return { ok: false, error: err.message || 'Bağlantı xətası' };
+      }
+    }
+
+    function subscribeToConfig() {
+      if (!currentUser || !db) return;
+      const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'school_config');
+      unsubscribeConfig = onSnapshot(
+        configRef,
+        (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.data();
+            if (Array.isArray(data.parallels) && data.parallels.length > 0) {
+              appData.parallels = data.parallels;
+            }
+            if (Array.isArray(data.subjects) && data.subjects.length > 0) {
+              appData.subjects = data.subjects;
+            }
+            ensureRosterParallels();
+            if (!appData.parallels.includes(currentState.parallel)) {
+              currentState.parallel = appData.parallels[0];
+            }
+            if (!appData.subjects.includes(currentState.subject)) {
+              currentState.subject = appData.subjects[0];
+            }
+          }
+          populateSelects();
+          renderSettingsLists();
+          renderAll();
+        },
+        (error) => {
+          console.error('Config dinləmə xətası:', error);
+        }
+      );
+    }
+
+    function subscribeToResults() {
+      if (!currentUser || !db) return;
+      const resultsCol = collection(db, 'artifacts', appId, 'public', 'data', 'results');
+      unsubscribeResults = onSnapshot(
+        resultsCol,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          appData.results = list;
+          renderAll();
+        },
+        (error) => {
+          console.error('Nəticələr dinləmə xətası:', error);
+          setSyncStatus('error', 'Oxuma xətası');
+        }
+      );
+    }
+
+    async function saveConfigToCloud() {
+      if (!currentUser || !db || !isAdmin()) return;
+      const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'school_config');
+      await setDoc(configRef, {
+        parallels: appData.parallels,
+        subjects: appData.subjects,
+        updatedAt: Date.now()
+      });
+    }
+
+    // =========================================================
+    // 3. URL HASH ROUTING
+    // =========================================================
+    function parseHash() {
+      const rawHash = window.location.hash.replace(/^#\/?\??/, '');
+      if (!rawHash) return;
+      const params = new URLSearchParams(rawHash);
+      const type = params.get('type');
+      const cls = parseInt(params.get('class') || params.get('grade'), 10);
+      const parallel = params.get('parallel');
+      const subject = params.get('subject');
+      const num = parseInt(params.get('num'), 10);
+
+      if (type && ['KSQ', 'BSQ', 'ALL', 'LINKS'].includes(type)) currentState.mode = type;
+      if (cls && DEFAULT_GRADES.includes(cls)) currentState.grade = cls;
+      if (parallel && appData.parallels.includes(parallel)) currentState.parallel = parallel;
+      if (subject && appData.subjects.includes(subject)) currentState.subject = subject;
+      if (num && num >= 1 && num <= 6) currentState.num = num;
+    }
+
+    function updateHash() {
+      let hashStr = '';
+      if (currentState.mode === 'LINKS') {
+        hashStr = `#/?type=LINKS`;
+      } else if (currentState.mode === 'ALL') {
+        hashStr = `#/?type=ALL&class=${currentState.grade}&parallel=${encodeURIComponent(currentState.parallel)}&subject=${encodeURIComponent(currentState.subject)}`;
+      } else {
+        hashStr = `#/?type=${currentState.mode}&num=${currentState.num}&class=${currentState.grade}&parallel=${encodeURIComponent(currentState.parallel)}&subject=${encodeURIComponent(currentState.subject)}`;
+      }
+      if (window.location.hash !== hashStr) {
+        window.history.replaceState(null, '', hashStr);
+      }
+      document.getElementById('currentHashDisplay').textContent = hashStr;
+    }
+
+    function getFullShareUrl(customHash = null) {
+      const base = window.location.href.split('#')[0];
+      return base + (customHash || window.location.hash);
+    }
+
+    // =========================================================
+    // 4. İNTERFEYSİN DOLDURULMASI VƏ YENİLƏNMƏSİ
+    // =========================================================
+    function populateSelects() {
+      const gradeEl = document.getElementById('selectGrade');
+      gradeEl.innerHTML = DEFAULT_GRADES.map(g => `<option value="${g}">${g}-ci sinif</option>`).join('');
+      gradeEl.value = currentState.grade;
+
+      const parallelEl = document.getElementById('selectParallel');
+      parallelEl.innerHTML = appData.parallels.map(p => `<option value="${p}">${p} paraleli</option>`).join('');
+      parallelEl.value = currentState.parallel;
+
+      const subjectEl = document.getElementById('selectSubject');
+      subjectEl.innerHTML = appData.subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+      subjectEl.value = currentState.subject;
+
+      updateNumSelect();
+    }
+
+    function updateNumSelect() {
+      const wrapper = document.getElementById('assessmentNumWrapper');
+      const label = document.getElementById('labelNum');
+      const numEl = document.getElementById('selectNum');
+
+      if (currentState.mode === 'ALL') {
+        wrapper.classList.add('opacity-40', 'pointer-events-none');
+        label.textContent = 'Müqayisə';
+        numEl.innerHTML = `<option value="1">KSQ + BSQ (Hamısı)</option>`;
+        return;
+      }
+      wrapper.classList.remove('opacity-40', 'pointer-events-none');
+
+      if (currentState.mode === 'BSQ') {
+        label.textContent = 'BSQ Yarımil';
+        numEl.innerHTML = `
+          <option value="1">BSQ-1 (I yarımil)</option>
+          <option value="2">BSQ-2 (II yarımil)</option>
+        `;
+        if (currentState.num > 2) currentState.num = 1;
+      } else {
+        label.textContent = 'KSQ Nömrəsi';
+        numEl.innerHTML = [1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">KSQ-${n}</option>`).join('');
+      }
+      numEl.value = currentState.num;
+    }
+
+    function renderModeTabs() {
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const active = btn.dataset.mode === currentState.mode;
+        btn.className = active
+          ? 'mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 bg-sky-500 text-white shadow-md shadow-sky-500/25'
+          : 'mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 text-slate-400 hover:text-white hover:bg-cardHover';
+      });
+    }
+
+    function getFilteredResults() {
+      return appData.results.filter(r => {
+        if (Number(r.grade) !== Number(currentState.grade)) return false;
+        if (r.parallel !== currentState.parallel) return false;
+        if (r.subject !== currentState.subject) return false;
+        if (currentState.mode === 'KSQ') {
+          if (r.type !== 'KSQ' || Number(r.num) !== Number(currentState.num)) return false;
+        } else if (currentState.mode === 'BSQ') {
+          if (r.type !== 'BSQ' || Number(r.num) !== Number(currentState.num)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAll() {
+      applyRoleUI();
+      renderModeTabs();
+      updateHash();
+
+      const filtersSec = document.getElementById('filtersSection');
+      const dashView = document.getElementById('dashboardView');
+      const linksView = document.getElementById('linksCatalogView');
+      const cmpPanel = document.getElementById('comparisonSummary');
+
+      if (currentState.mode === 'LINKS') {
+        filtersSec.classList.add('hidden');
+        dashView.classList.add('hidden');
+        linksView.classList.remove('hidden');
+        renderCatalog();
+        return;
+      }
+
+      filtersSec.classList.remove('hidden');
+      dashView.classList.remove('hidden');
+      linksView.classList.add('hidden');
+      updateNumSelect();
+
+      const scopeResults = getFilteredResults();
+      const scopeLabel = currentState.mode === 'ALL'
+        ? `${currentState.grade}${currentState.parallel} • ${currentState.subject} • KSQ və BSQ Müqayisəsi`
+        : `${currentState.grade}${currentState.parallel} • ${currentState.subject} • ${currentState.mode}-${currentState.num}`;
+
+      document.getElementById('statScopeLabel').textContent = scopeLabel;
+      document.getElementById('printSubtitle').textContent = `${scopeLabel} | Tarix: ${new Date().toLocaleDateString('az-AZ')}`;
+      document.getElementById('tableTitle').textContent = `${scopeLabel} — Nəticələr`;
+
+      if (currentState.mode === 'ALL') {
+        cmpPanel.classList.remove('hidden');
+        const ksqRows = scopeResults.filter(r => r.type === 'KSQ');
+        const bsqRows = scopeResults.filter(r => r.type === 'BSQ');
+        const ksqAvg = ksqRows.length ? ksqRows.reduce((a, b) => a + Number(b.score), 0) / ksqRows.length : 0;
+        const bsqAvg = bsqRows.length ? bsqRows.reduce((a, b) => a + Number(b.score), 0) / bsqRows.length : 0;
+        document.getElementById('cmpKsqAvg').textContent = `${ksqAvg.toFixed(1)} bal`;
+        document.getElementById('cmpKsqCount').textContent = `${ksqRows.length} şagird qeydi`;
+        document.getElementById('cmpBsqAvg').textContent = `${bsqAvg.toFixed(1)} bal`;
+        document.getElementById('cmpBsqCount').textContent = `${bsqRows.length} şagird qeydi`;
+      } else {
+        cmpPanel.classList.add('hidden');
+      }
+
+      const total = scopeResults.length;
+      let avg = 0, qualityPct = 0, successPct = 0;
+      const markCounts = { 5: 0, 4: 0, 3: 0, 2: 0 };
+
+      if (total > 0) {
+        const sum = scopeResults.reduce((acc, item) => acc + Number(item.score), 0);
+        avg = sum / total;
+        scopeResults.forEach(item => {
+          markCounts[calculateMark(item.score)]++;
+        });
+        qualityPct = Math.round(((markCounts[4] + markCounts[5]) / total) * 100);
+        successPct = Math.round(((markCounts[3] + markCounts[4] + markCounts[5]) / total) * 100);
+      }
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAvg').textContent = avg.toFixed(1);
+      document.getElementById('statQuality').textContent = `${qualityPct}%`;
+      document.getElementById('statSuccess').textContent = `${successPct}%`;
+
+      renderGradeChart(markCounts, total);
+
+      // KSQ/BSQ: sinfin bütün şagirdləri avtomatik yazılır
+      let allRows = scopeResults;
+      if (currentState.mode !== 'ALL') {
+        const left = [...scopeResults];
+        const list = classRoster();
+        const merged = [];
+        list.forEach((s) => {
+          let found = false;
+          for (let i = 0; i < left.length; i++) {
+            const r = left[i];
+            const same = r.utis ? r.utis === s.u : findInClass(r.student) === s;
+            if (same) { merged.push({ ...r, utis: r.utis || s.u }); left.splice(i--, 1); found = true; }
+          }
+          if (!found) merged.push({ pending: s, student: s.n, utis: s.u });
+        });
+        allRows = merged.concat(left);
+      }
+
+      const q = currentState.search.trim();
+      const tableResults = allRows.filter(r => {
+        if (q && !matchesQuery(q, r.student, r.utis)) return false;
+        if (r.pending) return currentState.markFilter === 'ALL';
+        if (currentState.markFilter !== 'ALL' && calculateMark(r.score) !== Number(currentState.markFilter)) return false;
+        return true;
+      });
+
+      const focused = document.activeElement?.dataset?.key;
+      renderTable(tableResults);
+      if (focused) [...document.querySelectorAll('#resultsTableBody input[data-key]')].find((i) => i.dataset.key === focused)?.focus();
+    }
+
+    function renderGradeChart(counts, total) {
+      const container = document.getElementById('gradeChartContainer');
+      const items = [
+        { mark: 5, label: 'Əla (5)', range: '81–100 bal', barColor: 'bg-emerald-500', textColor: 'text-emerald-400' },
+        { mark: 4, label: 'Yaxşı (4)', range: '61–80 bal', barColor: 'bg-sky-500', textColor: 'text-sky-400' },
+        { mark: 3, label: 'Kafi (3)', range: '31–60 bal', barColor: 'bg-amber-500', textColor: 'text-amber-400' },
+        { mark: 2, label: 'Qeyri-kafi (2)', range: '0–30 bal', barColor: 'bg-red-500', textColor: 'text-red-400' }
+      ];
+
+      container.innerHTML = items.map(it => {
+        const count = counts[it.mark];
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="bg-[#0b0e14] border border-borderDark rounded-xl p-3.5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold ${it.textColor}">${it.label}</span>
+              <span class="text-xs font-bold text-white">${count} şagird (${pct}%)</span>
+            </div>
+            <div class="text-[10px] text-slate-500 mb-2">${it.range}</div>
+            <div class="w-full h-2.5 bg-cardDark rounded-full overflow-hidden">
+              <div class="h-full ${it.barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable(rows) {
+      const showActions = !!currentProfile && currentProfile.status === 'active' && currentProfile.role !== 'viewer';
+      const tbody = document.getElementById('resultsTableBody');
+      const empty = document.getElementById('emptyState');
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      pendingByKey.clear();
+      const writable = canEditSubject(currentState.subject);
+      byId('saveAllWrap').style.display = writable && rows.some((r) => r.pending) ? 'flex' : 'none';
+
+      tbody.innerHTML = rows.map((r, idx) => {
+        const nameCell = `${escapeHtml(r.student)}${r.utis ? `<span class="kx-utis">UTİS: ${escapeHtml(r.utis)}</span>` : ''}`;
+        if (r.pending) {
+          const key = draftKey(r.pending);
+          pendingByKey.set(key, r.pending);
+          return `
+          <tr class="hover:bg-cardHover/50 transition-colors">
+            <td class="py-3 px-4 text-slate-500 text-xs">${idx + 1}</td>
+            <td class="py-3 px-4 font-semibold text-white">${nameCell}</td>
+            <td class="py-3 px-4 text-slate-500 text-xs">${currentState.mode}-${currentState.num}</td>
+            <td class="py-3 px-4 text-center">${writable ? `<input type="number" min="0" max="100" inputmode="numeric" class="kx-input kx-score no-print" aria-label="Bal: ${escapeHtml(r.student)}" data-key="${escapeHtml(key)}" value="${escapeHtml(scoreDrafts.get(key) || '')}">` : '—'}</td>
+            <td class="py-3 px-4 text-center text-slate-500">—</td>
+            <td class="py-3 px-4"></td>
+            <td class="py-3 px-4"></td>
+            ${showActions ? `<td class="py-3 px-4 text-right no-print">${writable ? `<button type="button" class="kx-btn kx-btn-ok kx-btn-sm" data-save-key="${escapeHtml(key)}" title="Yadda saxla"><i class="fa-solid fa-check"></i></button>` : ''}</td>` : ''}
+          </tr>`;
+        }
+        const mark = calculateMark(r.score);
+        const badgeCls = getMarkBadgeClass(mark);
+        const typeLabel = `${r.type}-${r.num}`;
+        const typeBadge = r.type === 'BSQ'
+          ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+          : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+
+        return `
+          <tr class="hover:bg-cardHover/50 transition-colors">
+            <td class="py-3 px-4 text-slate-500 text-xs">${idx + 1}</td>
+            <td class="py-3 px-4 font-semibold text-white">${nameCell}</td>
+            <td class="py-3 px-4">
+              <span class="inline-flex px-2 py-0.5 rounded-md border text-[11px] font-semibold ${typeBadge}">${typeLabel}</span>
+            </td>
+            <td class="py-3 px-4 text-center font-mono font-bold text-white">${r.score}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg border text-xs font-bold ${badgeCls}">${mark}</span>
+            </td>
+            <td class="py-3 px-4 text-slate-400 text-xs">${escapeHtml(r.date || '')}</td>
+            <td class="py-3 px-4 text-slate-400 text-xs max-w-[180px] truncate" title="${escapeHtml(r.note || '')}">${escapeHtml(r.note || '—')}</td>
+            ${showActions ? (canEditSubject(r.subject) ? `
+            <td class="py-3 px-4 text-right whitespace-nowrap no-print">
+              <button data-edit-id="${r.id}" title="Redaktə et" class="btn-edit p-1.5 rounded-lg text-sky-400 hover:bg-sky-500/15 transition-colors mr-1">
+                <i class="fa-regular fa-pen-to-square"></i>
+              </button>
+              <button data-del-id="${r.id}" title="Sil" class="btn-delete p-1.5 rounded-lg text-red-400 hover:bg-red-500/15 transition-colors">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </td>
+            ` : '<td class="py-3 px-4 no-print"></td>') : ''}
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.btn-edit').forEach(btn => {
+        btn.addEventListener('click', () => openEditModal(btn.dataset.editId));
+      });
+      tbody.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => openDeleteModal(btn.dataset.delId));
+      });
+    }
+
+    function renderSettingsLists() {
+      const pList = document.getElementById('parallelsList');
+      pList.innerHTML = appData.parallels.map(p => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0b0e14] border border-borderDark text-xs font-semibold text-white">
+          ${escapeHtml(p)}
+          ${appData.parallels.length > 1 ? `<button data-remove-parallel="${escapeHtml(p)}" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-xmark text-[10px]"></i></button>` : ''}
+        </span>
+      `).join('');
+
+      pList.querySelectorAll('[data-remove-parallel]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!isAdmin()) { denyWrite(); return; }
+          const val = btn.dataset.removeParallel;
+          appData.parallels = appData.parallels.filter(p => p !== val);
+          populateSelects();
+          renderSettingsLists();
+          renderAll();
+          await saveConfigToCloud();
+          showToast(`${val} paraleli silindi`, 'info');
+        });
+      });
+
+      const sList = document.getElementById('subjectsList');
+      sList.innerHTML = appData.subjects.map(s => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0b0e14] border border-borderDark text-xs text-slate-200">
+          ${escapeHtml(s)}
+        </span>
+      `).join('');
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('searchCatalog').value.trim().toLowerCase();
+      const container = document.getElementById('catalogContainer');
+
+      container.innerHTML = DEFAULT_GRADES.map(grade => {
+        const matchingSubjects = appData.subjects.filter(s => {
+          if (!q) return true;
+          return `${grade} ${grade}-ci sinif ${s}`.toLowerCase().includes(q);
+        });
+        if (matchingSubjects.length === 0) return '';
+
+        const totalInGrade = appData.results.filter(r => Number(r.grade) === grade).length;
+
+        const parallelsHtml = appData.parallels.map(parallel => `
+          <div class="bg-[#0b0e14] border border-borderDark rounded-xl p-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-white">${grade}${parallel} sinfi</span>
+              <div class="flex items-center gap-1.5">
+                <button data-nav-type="KSQ" data-nav-grade="${grade}" data-nav-parallel="${escapeHtml(parallel)}" data-nav-subject="${escapeHtml(appData.subjects[0] || '')}"
+                  class="cat-nav px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold hover:bg-sky-500/25">KSQ</button>
+                <button data-nav-type="BSQ" data-nav-grade="${grade}" data-nav-parallel="${escapeHtml(parallel)}" data-nav-subject="${escapeHtml(appData.subjects[0] || '')}"
+                  class="cat-nav px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[10px] font-semibold hover:bg-purple-500/25">BSQ</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${matchingSubjects.map(subj => {
+                const hasData = appData.results.some(r => Number(r.grade) === grade && r.parallel === parallel && r.subject === subj);
+                const cls = hasData
+                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25'
+                  : 'bg-cardDark border-borderDark text-slate-400 hover:text-white hover:border-slate-500';
+                return `
+                  <div class="inline-flex items-center rounded-lg border text-[11px] overflow-hidden ${cls}">
+                    <button data-nav-type="KSQ" data-nav-grade="${grade}" data-nav-parallel="${escapeHtml(parallel)}" data-nav-subject="${escapeHtml(subj)}"
+                      class="cat-nav px-2 py-1 transition-colors flex items-center gap-1">
+                      ${hasData ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
+                      ${escapeHtml(subj)}
+                    </button>
+                    <button data-copy-type="KSQ" data-copy-grade="${grade}" data-copy-parallel="${escapeHtml(parallel)}" data-copy-subject="${escapeHtml(subj)}"
+                      title="Linki kopyala" class="cat-copy px-1.5 py-1 border-l border-current/20 hover:bg-black/20">
+                      <i class="fa-regular fa-copy text-[10px]"></i>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="bg-cardDark border border-borderDark rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-borderDark pb-2.5">
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs flex items-center justify-center font-bold">${grade}</span>
+                ${grade}-ci Siniflər
+              </h3>
+              <span class="text-xs text-slate-400">${totalInGrade} real qeyd</span>
+            </div>
+            <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+              ${parallelsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-nav').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentState.mode = btn.dataset.navType;
+          currentState.grade = Number(btn.dataset.navGrade);
+          currentState.parallel = btn.dataset.navParallel;
+          currentState.subject = btn.dataset.navSubject;
+          currentState.num = 1;
+          populateSelects();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      container.querySelectorAll('.cat-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hash = `#/?type=${btn.dataset.copyType}&num=1&class=${btn.dataset.copyGrade}&parallel=${encodeURIComponent(btn.dataset.copyParallel)}&subject=${encodeURIComponent(btn.dataset.copySubject)}`;
+          copyTextToClipboard(getFullShareUrl(hash), `${btn.dataset.copyGrade}${btn.dataset.copyParallel} • ${btn.dataset.copySubject} linki kopyalandı!`);
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // =========================================================
+    // 5. FIREBASE MODAL MƏNTİQİ
+    // =========================================================
+    let isFieldsMode = false;
+
+    function setFirebaseInputMode(fieldsMode) {
+      isFieldsMode = fieldsMode;
+      const jsonBtn = document.getElementById('fbModeJsonBtn');
+      const fieldsBtn = document.getElementById('fbModeFieldsBtn');
+      const jsonSec = document.getElementById('fbJsonSection');
+      const fieldsSec = document.getElementById('fbFieldsSection');
+
+      if (fieldsMode) {
+        fieldsBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white transition-colors';
+        jsonBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors';
+        fieldsSec.classList.remove('hidden');
+        jsonSec.classList.add('hidden');
+      } else {
+        jsonBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white transition-colors';
+        fieldsBtn.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors';
+        jsonSec.classList.remove('hidden');
+        fieldsSec.classList.add('hidden');
+      }
+    }
+
+    function openFirebaseModal(initialTab = 'config') {
+      const box = document.getElementById('fbTestResultBox');
+      box.classList.add('hidden');
+
+      const saved = loadSavedFirebaseConfig();
+      if (saved && saved.config) {
+        document.getElementById('fbJsonTextarea').value = JSON.stringify(saved.config, null, 2);
+        document.getElementById('fbFieldApiKey').value = saved.config.apiKey || '';
+        document.getElementById('fbFieldAuthDomain').value = saved.config.authDomain || '';
+        document.getElementById('fbFieldProjectId').value = saved.config.projectId || '';
+        document.getElementById('fbFieldStorageBucket').value = saved.config.storageBucket || '';
+        document.getElementById('fbFieldMessagingSenderId').value = saved.config.messagingSenderId || '';
+        document.getElementById('fbFieldAppId').value = saved.config.appId || '';
+      }
+
+      switchFirebaseModalTab(initialTab);
+      openModal('firebaseModal');
+    }
+
+    function switchFirebaseModalTab(tab) {
+      const tabCfg = document.getElementById('fbTabConfig');
+      const tabGuide = document.getElementById('fbTabGuide');
+      const panelCfg = document.getElementById('fbPanelConfig');
+      const panelGuide = document.getElementById('fbPanelGuide');
+
+      if (tab === 'guide') {
+        tabGuide.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-cardDark text-sky-400 border-t border-x border-borderDark';
+        tabCfg.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white';
+        panelGuide.classList.remove('hidden');
+        panelCfg.classList.add('hidden');
+      } else {
+        tabCfg.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold bg-cardDark text-sky-400 border-t border-x border-borderDark';
+        tabGuide.className = 'px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white';
+        panelCfg.classList.remove('hidden');
+        panelGuide.classList.add('hidden');
+      }
+    }
+
+    function showFbTestMessage(ok, msg) {
+      const box = document.getElementById('fbTestResultBox');
+      box.classList.remove('hidden');
+      box.className = ok
+        ? 'rounded-xl p-3 text-xs border bg-emerald-500/15 border-emerald-500/40 text-emerald-300 flex items-center gap-2'
+        : 'rounded-xl p-3 text-xs border bg-red-500/15 border-red-500/40 text-red-300 flex items-center gap-2';
+      box.innerHTML = `<i class="fa-solid ${ok ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i><span>${escapeHtml(msg)}</span>`;
+    }
+
+    document.getElementById('btnOpenFirebaseModal').addEventListener('click', () => openFirebaseModal('config'));
+    document.getElementById('btnBannerOpenFirebase').addEventListener('click', () => openFirebaseModal('config'));
+    document.getElementById('fbTabConfig').addEventListener('click', () => switchFirebaseModalTab('config'));
+    document.getElementById('fbTabGuide').addEventListener('click', () => switchFirebaseModalTab('guide'));
+    document.getElementById('fbModeJsonBtn').addEventListener('click', () => setFirebaseInputMode(false));
+    document.getElementById('fbModeFieldsBtn').addEventListener('click', () => setFirebaseInputMode(true));
+
+    document.getElementById('btnCopyFirestoreRules').addEventListener('click', () => {
+      const rules = document.getElementById('firestoreRulesCode').textContent;
+      copyTextToClipboard(rules, 'Firestore Rules kopyalandı!');
+    });
+
+    document.getElementById('btnTestFirebaseConn').addEventListener('click', async () => {
+      let cfg;
+      try {
+        cfg = getConfigFromModalInputs();
+      } catch (err) {
+        showFbTestMessage(false, err.message);
+        return;
+      }
+
+      const btn = document.getElementById('btnTestFirebaseConn');
+      btn.disabled = true;
+      showFbTestMessage(true, 'Bağlantı və Firestore oxuma icazəsi yoxlanılır...');
+
+      let tempApp = null;
+      try {
+        tempApp = initializeApp(cfg, 'test_conn_' + Date.now());
+        const tDb = getFirestore(tempApp);
+        const testDoc = doc(tDb, 'artifacts', appId, 'public', 'data', 'config', 'school_config');
+        await getDoc(testDoc);
+        showFbTestMessage(true, `Uğurlu! "${cfg.projectId}" layihəsinə qoşuldu və Firestore oxumaq mümkündür.`);
+      } catch (err) {
+        if (err && err.code === 'permission-denied') {
+          showFbTestMessage(true, `Uğurlu! "${cfg.projectId}" layihəsinə qoşuldu. Rules aktivdir — məlumatları oxumaq üçün hesabla giriş lazımdır.`);
+        } else {
+          showFbTestMessage(false, `Bağlantı uğursuz oldu: ${err.message}. Firestore-un yaradıldığını və konfiqurasiyanı yoxlayın.`);
+        }
+      } finally {
+        if (tempApp) {
+          try { await deleteApp(tempApp); } catch (_) {}
+        }
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnSaveFirebaseConfig').addEventListener('click', async () => {
+      let cfg;
+      try {
+        cfg = getConfigFromModalInputs();
+      } catch (err) {
+        showFbTestMessage(false, err.message);
+        return;
+      }
+
+      const btn = document.getElementById('btnSaveFirebaseConfig');
+      btn.disabled = true;
+
+      try {
+        localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+        const res = await connectFirebase(cfg);
+        if (res.ok) {
+          showToast('Firebase konfiqurasiyası yadda saxlandı və canlı sinxronizasiya başladı!');
+          closeModal('firebaseModal');
+        } else {
+          showFbTestMessage(false, `Yadda saxlandı, lakin bağlantı xətası: ${res.error}`);
+        }
+      } catch (err) {
+        showFbTestMessage(false, err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnClearFirebaseConfig').addEventListener('click', async () => {
+      try {
+        localStorage.removeItem(FB_CONFIG_STORAGE_KEY);
+      } catch (_) {}
+      await cleanupListeners();
+      appData.results = [];
+      document.getElementById('fbJsonTextarea').value = '';
+      ['fbFieldApiKey', 'fbFieldAuthDomain', 'fbFieldProjectId', 'fbFieldStorageBucket', 'fbFieldMessagingSenderId', 'fbFieldAppId'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      setSyncStatus('missing', 'Konfiqurasiya yoxdur');
+      renderAll();
+      showToast('Firebase konfiqurasiyası silindi', 'info');
+      closeModal('firebaseModal');
+    });
+
+    // =========================================================
+    // 6. NƏTİCƏ MODAL VƏ CRUD ƏMƏLİYYATLARI
+    // =========================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    function ensureFirebaseReadyForWrite() {
+      if (!db) {
+        showToast('Əvvəlcə Firebase Konfiqurasiyasını əlavə edin', 'error');
+        openFirebaseModal('config');
+        return false;
+      }
+      if (!currentUser || !currentProfile || currentProfile.status !== 'active') {
+        showToast('Əvvəlcə hesaba daxil olun', 'error');
+        return false;
+      }
+      return true;
+    }
+
+    function denyWrite() {
+      showToast('Bu əməliyyat üçün icazəniz yoxdur', 'error');
+    }
+
+    function openAddModal() {
+      if (!ensureFirebaseReadyForWrite()) return;
+      if (!canEditSubject(currentState.subject)) { denyWrite(); return; }
+      if (currentState.mode === 'ALL' || currentState.mode === 'LINKS') {
+        currentState.mode = 'KSQ';
+        renderModeTabs();
+        updateNumSelect();
+      }
+      document.getElementById('resultModalTitle').textContent = 'Yeni Nəticə Əlavə Et';
+      document.getElementById('editResultId').value = '';
+      document.getElementById('inputStudentName').value = '';
+      document.getElementById('inputScore').value = '';
+      document.getElementById('inputNote').value = '';
+      document.getElementById('inputDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('autoMarkPreview').textContent = '—';
+      document.getElementById('autoMarkPreview').className = 'w-full bg-[#0b0e14] border border-borderDark rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-400 text-center';
+      document.getElementById('modalScopeInfo').textContent = `${currentState.grade}${currentState.parallel} • ${currentState.subject}`;
+      document.getElementById('modalTypeBadge').textContent = `${currentState.mode}-${currentState.num}`;
+      byId('rosterNames').innerHTML = classRoster().map((s) => `<option value="${escapeHtml(s.n)}"></option>`).join('');
+      openModal('resultModal');
+    }
+
+    document.getElementById('btnAddResult').addEventListener('click', openAddModal);
+    document.getElementById('btnEmptyAddFirst').addEventListener('click', openAddModal);
+
+    document.getElementById('inputScore').addEventListener('input', (e) => {
+      const val = e.target.value;
+      const preview = document.getElementById('autoMarkPreview');
+      if (val === '' || val < 0 || val > 100) {
+        preview.textContent = '—';
+        preview.className = 'w-full bg-[#0b0e14] border border-borderDark rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-400 text-center';
+        return;
+      }
+      const mark = calculateMark(val);
+      preview.textContent = `Qiymət: ${mark}`;
+      preview.className = `w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold text-center ${getMarkBadgeClass(mark)}`;
+    });
+
+    document.getElementById('resultForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!ensureFirebaseReadyForWrite()) return;
+
+      const editId = document.getElementById('editResultId').value;
+      const student = document.getElementById('inputStudentName').value.trim();
+      const score = Math.min(100, Math.max(0, Number(document.getElementById('inputScore').value)));
+      const date = document.getElementById('inputDate').value;
+      const note = document.getElementById('inputNote').value.trim();
+
+      if (!student) return;
+      const targetSubject = editId ? (appData.results.find(r => r.id === editId) || {}).subject : currentState.subject;
+      if (!canEditSubject(targetSubject)) { denyWrite(); return; }
+
+      const saveBtn = document.getElementById('btnSaveResult');
+      saveBtn.disabled = true;
+
+      try {
+        if (editId) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'results', editId);
+          await updateDoc(docRef, { student, score, date, note, updatedAt: Date.now() });
+          showToast('Nəticə bulud bazasında yeniləndi');
+        } else {
+          const resultsCol = collection(db, 'artifacts', appId, 'public', 'data', 'results');
+          await addDoc(resultsCol, {
+            type: currentState.mode === 'BSQ' ? 'BSQ' : 'KSQ',
+            num: Number(currentState.num),
+            grade: Number(currentState.grade),
+            parallel: currentState.parallel,
+            subject: currentState.subject,
+            student,
+            utis: findInClass(student)?.u || '',
+            score,
+            date,
+            note,
+            createdAt: Date.now()
+          });
+          showToast('Real nəticə bulud bazasına əlavə edildi');
+        }
+        closeModal('resultModal');
+      } catch (err) {
+        console.error('Yadda saxlama xətası:', err);
+        showToast('Yadda saxlama zamanı xəta baş verdi', 'error');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    function openEditModal(id) {
+      if (!ensureFirebaseReadyForWrite()) return;
+      const item = appData.results.find(r => r.id === id);
+      if (!item) return;
+      if (!canEditSubject(item.subject)) { denyWrite(); return; }
+      byId('rosterNames').innerHTML = '';
+      document.getElementById('resultModalTitle').textContent = 'Nəticəni Redaktə Et';
+      document.getElementById('editResultId').value = item.id;
+      document.getElementById('inputStudentName').value = item.student;
+      document.getElementById('inputScore').value = item.score;
+      document.getElementById('inputDate').value = item.date;
+      document.getElementById('inputNote').value = item.note || '';
+      document.getElementById('modalScopeInfo').textContent = `${item.grade}${item.parallel} • ${item.subject}`;
+      document.getElementById('modalTypeBadge').textContent = `${item.type}-${item.num}`;
+      document.getElementById('inputScore').dispatchEvent(new Event('input'));
+      openModal('resultModal');
+    }
+
+    function openDeleteModal(id) {
+      if (!ensureFirebaseReadyForWrite()) return;
+      const item = appData.results.find(r => r.id === id);
+      if (!item) return;
+      if (!canEditSubject(item.subject)) { denyWrite(); return; }
+      deleteTargetId = id;
+      document.getElementById('deleteTargetName').textContent = `${item.student} (${item.score} bal)`;
+      openModal('deleteModal');
+    }
+
+    document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+      if (!deleteTargetId || !ensureFirebaseReadyForWrite()) return;
+      try {
+        const item = appData.results.find(r => r.id === deleteTargetId);
+        if (!item) throw new Error('Nəticə tapılmadı');
+        if (!canEditSubject(item.subject)) { denyWrite(); return; }
+        const delId = deleteTargetId;
+        const saved = await moveToTrash(item);
+        showToast('Nəticə silindi', 'info', {
+          label: 'Geri qaytar',
+          onClick: async () => {
+            try {
+              await restoreFromTrash(delId, saved);
+              showToast('Nəticə geri qaytarıldı');
+            } catch (err) {
+              console.error('Geri qaytarma xətası:', err);
+              showToast('Geri qaytarmaq mümkün olmadı', 'error');
+            }
+          }
+        });
+      } catch (err) {
+        console.error('Silmə xətası:', err);
+        showToast('Silmə zamanı xəta baş verdi', 'error');
+      } finally {
+        deleteTargetId = null;
+        closeModal('deleteModal');
+      }
+    });
+
+    // Toplu əlavə et
+    document.getElementById('btnBulkAdd').addEventListener('click', () => {
+      if (!ensureFirebaseReadyForWrite()) return;
+      if (!canEditSubject(currentState.subject)) { denyWrite(); return; }
+      document.getElementById('bulkDate').value = new Date().toISOString().split('T')[0];
+      // Balı olmayan sinif şagirdləri hazır yazılır: yalnız balı əlavə etmək qalır
+      const done = getFilteredResults();
+      document.getElementById('bulkTextarea').value = classRoster()
+        .filter((s) => !done.some((r) => r.utis ? r.utis === s.u : findInClass(r.student) === s))
+        .map((s) => `${s.n}, `).join('\n');
+      openModal('bulkModal');
+    });
+
+    document.getElementById('btnConfirmBulk').addEventListener('click', async () => {
+      if (!ensureFirebaseReadyForWrite()) return;
+      if (!canEditSubject(currentState.subject)) { denyWrite(); return; }
+      const text = document.getElementById('bulkTextarea').value.trim();
+      const date = document.getElementById('bulkDate').value || new Date().toISOString().split('T')[0];
+      if (!text) return;
+
+      const lines = text.split('\n');
+      const resultsCol = collection(db, 'artifacts', appId, 'public', 'data', 'results');
+      const type = currentState.mode === 'BSQ' ? 'BSQ' : 'KSQ';
+      let addedCount = 0;
+
+      const btn = document.getElementById('btnConfirmBulk');
+      btn.disabled = true;
+
+      try {
+        for (const line of lines) {
+          const clean = line.trim();
+          if (!clean) continue;
+          const match = clean.match(/^(.+?)[\s,\-;:|]+(\d{1,3})$/);
+          if (match) {
+            const student = match[1].trim();
+            const score = Math.min(100, Math.max(0, Number(match[2])));
+            await addDoc(resultsCol, {
+              type,
+              num: Number(currentState.num),
+              grade: Number(currentState.grade),
+              parallel: currentState.parallel,
+              subject: currentState.subject,
+              student,
+              utis: findInClass(student)?.u || '',
+              score,
+              date,
+              note: '',
+              createdAt: Date.now()
+            });
+            addedCount++;
+          }
+        }
+        if (addedCount > 0) {
+          closeModal('bulkModal');
+          showToast(`${addedCount} şagirdin real nəticəsi əlavə edildi`);
+        } else {
+          showToast('Format düzgün deyil. Nümunə: Əliyev Murad, 85', 'error');
+        }
+      } catch (err) {
+        console.error('Toplu əlavə xətası:', err);
+        showToast('Toplu əlavə zamanı xəta baş verdi', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // İdarəetmə (Yeni Paralel və Yeni Fənn)
+    document.getElementById('btnOpenSettings').addEventListener('click', () => {
+      renderSettingsLists();
+      openModal('settingsModal');
+    });
+
+    document.getElementById('btnAddParallel').addEventListener('click', async () => {
+      if (!isAdmin()) { denyWrite(); return; }
+      const val = document.getElementById('newParallelInput').value.trim().toUpperCase();
+      if (!val) return;
+      if (appData.parallels.includes(val)) {
+        showToast('Bu paralel artıq mövcuddur', 'error');
+        return;
+      }
+      appData.parallels.push(val);
+      document.getElementById('newParallelInput').value = '';
+      populateSelects();
+      renderSettingsLists();
+      renderAll();
+      if (currentUser && db) {
+        await saveConfigToCloud();
+        showToast(`${val} paraleli əlavə edildi və buludda saxlandı`);
+      } else {
+        showToast(`${val} paraleli əlavə edildi (bulud sinxronu üçün Firebase qoşun)`, 'info');
+      }
+    });
+
+    document.getElementById('btnAddSubject').addEventListener('click', async () => {
+      if (!isAdmin()) { denyWrite(); return; }
+      const val = document.getElementById('newSubjectInput').value.trim();
+      if (!val) return;
+      if (appData.subjects.includes(val)) {
+        showToast('Bu fənn artıq mövcuddur', 'error');
+        return;
+      }
+      appData.subjects.push(val);
+      document.getElementById('newSubjectInput').value = '';
+      populateSelects();
+      renderSettingsLists();
+      renderAll();
+      if (currentUser && db) {
+        await saveConfigToCloud();
+        showToast(`${val} fənni əlavə edildi və buludda saxlandı`);
+      } else {
+        showToast(`${val} fənni əlavə edildi (bulud sinxronu üçün Firebase qoşun)`, 'info');
+      }
+    });
+
+    // CSV İxrac
+    document.getElementById('btnExportCSV').addEventListener('click', () => {
+      const rows = getFilteredResults();
+      if (rows.length === 0) {
+        showToast('İxrac üçün nəticə yoxdur', 'error');
+        return;
+      }
+      const header = ['Növ', 'Nömrə', 'Sinif', 'Paralel', 'Fənn', 'UTİS', 'Şagird', 'Bal', 'Qiymət', 'Tarix', 'Qeyd'];
+      const csvRows = [header.join(',')];
+      rows.forEach(r => {
+        const m = calculateMark(r.score);
+        csvRows.push([
+          r.type, r.num, r.grade, r.parallel,
+          `"${r.subject}"`, r.utis || '', `"${r.student}"`, r.score, m, r.date, `"${(r.note || '').replace(/"/g, '""')}"`
+        ].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Hesabat_${currentState.grade}${currentState.parallel}_${currentState.subject}_${currentState.mode}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV faylı yükləndi');
+    });
+
+    // JSON Backup & Restore
+    document.getElementById('btnExportJSON').addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        parallels: appData.parallels,
+        subjects: appData.subjects,
+        results: appData.results
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `KSQ_BSQ_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON ehtiyat nüsxəsi yükləndi');
+    });
+
+    document.getElementById('btnImportJSONTrigger').addEventListener('click', () => {
+      document.getElementById('jsonFileInput').click();
+    });
+
+    document.getElementById('jsonFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!isAdmin()) { denyWrite(); e.target.value = ''; return; }
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed.results)) {
+          throw new Error('JSON faylında "results" siyahısı tapılmadı.');
+        }
+        if (Array.isArray(parsed.parallels) && parsed.parallels.length) {
+          appData.parallels = parsed.parallels;
+        }
+        if (Array.isArray(parsed.subjects) && parsed.subjects.length) {
+          appData.subjects = parsed.subjects;
+        }
+        appData.results = parsed.results;
+
+        populateSelects();
+        renderSettingsLists();
+        renderAll();
+
+        if (currentUser && db) {
+          await saveConfigToCloud();
+          const resultsCol = collection(db, 'artifacts', appId, 'public', 'data', 'results');
+          for (const item of parsed.results) {
+            const { id, ...cleanItem } = item;
+            await addDoc(resultsCol, { ...cleanItem, createdAt: cleanItem.createdAt || Date.now() });
+          }
+          showToast(`${parsed.results.length} qeyd JSON-dan bərpa edildi və buluda göndərildi`);
+        } else {
+          showToast(`${parsed.results.length} qeyd JSON-dan bərpa edildi`);
+        }
+      } catch (err) {
+        showToast(`JSON bərpa xətası: ${err.message}`, 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('btnPrintPDF').addEventListener('click', () => window.print());
+    document.getElementById('btnCopyShareLink').addEventListener('click', () => {
+      copyTextToClipboard(getFullShareUrl(), 'Cari hesabatın linki kopyalandı!');
+    });
+
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentState.mode = btn.dataset.mode;
+        renderAll();
+      });
+    });
+
+    document.getElementById('selectGrade').addEventListener('change', (e) => { currentState.grade = Number(e.target.value); currentState.search = ''; document.getElementById('searchStudent').value = ''; renderAll(); });
+    document.getElementById('selectParallel').addEventListener('change', (e) => { currentState.parallel = e.target.value; currentState.search = ''; document.getElementById('searchStudent').value = ''; renderAll(); });
+    document.getElementById('selectSubject').addEventListener('change', (e) => { currentState.subject = e.target.value; renderAll(); });
+    document.getElementById('selectNum').addEventListener('change', (e) => { currentState.num = Number(e.target.value); renderAll(); });
+    document.getElementById('searchStudent').addEventListener('input', (e) => { currentState.search = e.target.value; renderAll(); });
+    document.getElementById('filterMark').addEventListener('change', (e) => { currentState.markFilter = e.target.value; renderAll(); });
+    document.getElementById('searchCatalog').addEventListener('input', () => renderCatalog());
+
+    window.addEventListener('hashchange', () => {
+      parseHash();
+      populateSelects();
+      renderAll();
+    });
+
+    // =========================================================
+    // 6B. GİRİŞ, ROLLAR, SİLİNƏNLƏR VƏ İSTİFADƏÇİ İDARƏSİ
+    // =========================================================
+    const ROLE_LABELS = { admin: 'Administrator', teacher: 'Müəllim', viewer: 'Baxış' };
+    const STATUS_LABELS = { active: 'Aktiv', pending: 'Təsdiq gözləyir', disabled: 'Dayandırılıb' };
+    let authMode = 'login';
+
+    function byId(id) { return document.getElementById(id); }
+
+    // ---------- Giriş qapısı ----------
+    function showGate(kind, text, title) {
+      byId('authGate').classList.remove('kx-hide');
+      byId('gateLoading').style.display = kind === 'loading' ? '' : 'none';
+      byId('gateForm').style.display = kind === 'login' ? '' : 'none';
+      const showMsg = kind === 'pending' || kind === 'blocked';
+      byId('gateMessage').style.display = showMsg ? '' : 'none';
+      if (showMsg) {
+        byId('gateMsgTitle').textContent = title || (kind === 'pending' ? 'Təsdiq gözlənilir' : 'Giriş dayandırılıb');
+        byId('gateMsgText').textContent = text || (kind === 'pending'
+          ? 'Hesabınız yaradıldı. Administrator təsdiq etdikdən sonra nəticələrə baxa biləcəksiniz. Təsdiq olunanda bu səhifə avtomatik açılacaq.'
+          : 'Bu hesaba giriş administrator tərəfindən dayandırılıb.');
+      }
+      if (kind === 'login') setGateMsg(text || '', false);
+    }
+    function hideGate() { byId('authGate').classList.add('kx-hide'); }
+
+    function setGateMsg(text, ok) {
+      const box = byId('gateMsgBox');
+      if (!text) { box.style.display = 'none'; box.textContent = ''; return; }
+      box.className = 'kx-msg ' + (ok ? 'kx-msg-ok' : 'kx-msg-err');
+      box.style.display = 'block';
+      box.textContent = text;
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const reg = mode === 'register';
+      byId('tabLogin').className = 'kx-tab' + (reg ? '' : ' kx-tab-on');
+      byId('tabRegister').className = 'kx-tab' + (reg ? ' kx-tab-on' : '');
+      byId('authNameWrap').style.display = reg ? '' : 'none';
+      byId('authRegisterNote').style.display = reg ? '' : 'none';
+      byId('btnForgotPassword').style.display = reg ? 'none' : '';
+      byId('btnAuthSubmit').textContent = reg ? 'Qeydiyyatdan keç' : 'Daxil ol';
+      byId('authPassword').autocomplete = reg ? 'new-password' : 'current-password';
+      setGateMsg('', false);
+    }
+
+    function authErrorText(err) {
+      const code = (err && err.code) || '';
+      const map = {
+        'auth/invalid-credential': 'E-poçt və ya şifrə yanlışdır.',
+        'auth/wrong-password': 'E-poçt və ya şifrə yanlışdır.',
+        'auth/user-not-found': 'E-poçt və ya şifrə yanlışdır.',
+        'auth/invalid-email': 'E-poçt ünvanı düzgün deyil.',
+        'auth/missing-password': 'Şifrəni daxil edin.',
+        'auth/email-already-in-use': 'Bu e-poçt ilə hesab artıq mövcuddur.',
+        'auth/weak-password': 'Şifrə ən azı 6 simvol olmalıdır.',
+        'auth/too-many-requests': 'Çoxlu cəhd edildi. Bir az gözləyib yenidən yoxlayın.',
+        'auth/network-request-failed': 'İnternet bağlantısı yoxdur.',
+        'auth/operation-not-allowed': 'Firebase-də Email/Password giriş üsulu aktiv deyil.',
+        'permission-denied': 'İcazə yoxdur. Firestore Rules-un yeni versiyasını Publish etdiyinizi yoxlayın.'
+      };
+      return map[code] || ('Xəta: ' + ((err && err.message) || code || 'naməlum'));
+    }
+
+    // ---------- Giriş / qeydiyyat / çıxış ----------
+    byId('tabLogin').addEventListener('click', () => setAuthMode('login'));
+    byId('tabRegister').addEventListener('click', () => setAuthMode('register'));
+
+    byId('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!auth) { setGateMsg('Firebase qoşulmayıb.', false); return; }
+      const email = byId('authEmail').value.trim();
+      const password = byId('authPassword').value;
+      const name = byId('authName').value.trim();
+      const btn = byId('btnAuthSubmit');
+      btn.disabled = true;
+      setGateMsg('', false);
+      try {
+        if (authMode === 'register') {
+          if (!name) { setGateMsg('Ad və soyadı daxil edin.', false); return; }
+          pendingDisplayName = name;
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+        byId('authPassword').value = '';
+      } catch (err) {
+        console.error('Giriş xətası:', err);
+        setGateMsg(authErrorText(err), false);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    byId('btnForgotPassword').addEventListener('click', async () => {
+      const email = byId('authEmail').value.trim();
+      if (!auth) return;
+      if (!email) { setGateMsg('Əvvəlcə e-poçt ünvanını yazın.', false); return; }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        setGateMsg('Şifrə yeniləmə linki e-poçtunuza göndərildi.', true);
+      } catch (err) {
+        setGateMsg(authErrorText(err), false);
+      }
+    });
+
+    async function doSignOut() {
+      if (!auth) return;
+      try { await signOut(auth); } catch (err) { console.error(err); }
+    }
+    byId('gateSignOut').addEventListener('click', doSignOut);
+    byId('btnSignOut').addEventListener('click', doSignOut);
+
+    // ---------- Profil və canlı dinləyicilər ----------
+    function stopDataListeners() {
+      if (typeof unsubscribeConfig === 'function') { try { unsubscribeConfig(); } catch (_) {} }
+      if (typeof unsubscribeResults === 'function') { try { unsubscribeResults(); } catch (_) {} }
+      if (typeof unsubscribeTrash === 'function') { try { unsubscribeTrash(); } catch (_) {} }
+      if (typeof unsubscribeUsers === 'function') { try { unsubscribeUsers(); } catch (_) {} }
+      unsubscribeConfig = null; unsubscribeResults = null; unsubscribeTrash = null; unsubscribeUsers = null;
+      if (typeof unsubscribeRoster === 'function') { try { unsubscribeRoster(); } catch (_) {} }
+      unsubscribeRoster = null;
+      roster = [];
+      scoreDrafts.clear();
+      const fl = document.getElementById('findList');
+      if (fl) { fl.innerHTML = ''; fl.style.display = 'none'; document.getElementById('findStudent').value = ''; }
+      listenersRole = null;
+    }
+
+    function startDataListeners() {
+      stopDataListeners();
+      subscribeToConfig();
+      subscribeToResults();
+      if (isAdmin() || isTeacher()) subscribeToTrash();
+      if (isAdmin()) subscribeToUsers();
+      if (isAdmin() || isTeacher()) loadRoster();
+      listenersRole = currentProfile ? currentProfile.role : null;
+    }
+
+    // ---------- Şagird siyahısı ----------
+    // Axtarışda böyük/kiçik hərf və Azərbaycan hərfləri fərq etmir (ə=e, ş=s, ...)
+    function fold(str) {
+      return String(str || '').toLocaleLowerCase('az')
+        .replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u')
+        .replace(/ğ/g, 'g').replace(/ş/g, 's').replace(/ç/g, 'c')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ').trim();
+    }
+    const matchesQuery = (q, name, utis) => {
+      const hay = fold(name) + ' ' + (utis || '');
+      return fold(q).split(' ').every((w) => hay.includes(w));
+    };
+    const classRoster = () => roster
+      .filter((s) => s.g === Number(currentState.grade) && s.p === currentState.parallel)
+      .sort((a, b) => a.n.localeCompare(b.n, 'az'));
+
+    // Ada görə şagird tapılır (yalnız tək uyğunluq olduqda)
+    function findInClass(name) {
+      const f = fold(name);
+      if (!f) return null;
+      const list = classRoster();
+      let hit = list.filter((s) => fold(s.n) === f);
+      if (!hit.length && f.includes(' ')) hit = list.filter((s) => fold(s.n).startsWith(f + ' '));
+      return hit.length === 1 ? hit[0] : null;
+    }
+
+    // Şagird siyahısı roster.js faylından oxunur (Firestore-a yükləmək lazım deyil)
+    function ensureRosterParallels() {
+      let changed = false;
+      roster.forEach((s) => { if (!appData.parallels.includes(s.p)) { appData.parallels.push(s.p); changed = true; } });
+      if (changed) appData.parallels.sort((a, b) => a.localeCompare(b, 'az'));
+      return changed;
+    }
+
+    function loadRoster() {
+      const src = Array.isArray(window.KX_ROSTER) ? window.KX_ROSTER : [];
+      roster = src.map((s) => ({ u: s.u || '', n: s.n, g: Number(s.g), p: s.p }));
+      if (!roster.length) console.warn('roster.js yüklənməyib və ya boşdur.');
+      ensureRosterParallels();
+      populateSelects();
+      renderFind();
+      renderAll();
+    }
+
+    function renderFind() {
+      const q = byId('findStudent').value.trim();
+      const box = byId('findList');
+      if (q.length < 2) { box.style.display = 'none'; box.innerHTML = ''; return; }
+      box.style.display = 'block';
+      if (!roster.length) {
+        box.innerHTML = '<div class="kx-empty">Şagird siyahısı hələ yüklənməyib.</div>';
+        return;
+      }
+      const hits = roster.filter((s) => matchesQuery(q, s.n, s.u));
+      box.innerHTML = hits.slice(0, 30).map((s) => `
+        <button type="button" class="kx-find-item" data-i="${roster.indexOf(s)}">
+          <span>${escapeHtml(s.n)}</span>
+          <span class="kx-find-meta">${s.g}${escapeHtml(s.p)} • UTİS: ${escapeHtml(s.u || 'yoxdur')}</span>
+        </button>`).join('')
+        + (hits.length > 30 ? `<div class="kx-empty">Daha ${hits.length - 30} nəticə var, axtarışı dəqiqləşdirin.</div>` : '')
+        || '<div class="kx-empty">Şagird tapılmadı.</div>';
+    }
+
+    function pickStudent(s) {
+      if (!appData.parallels.includes(s.p)) appData.parallels.push(s.p);
+      currentState.grade = s.g;
+      currentState.parallel = s.p;
+      if (currentState.mode === 'LINKS') currentState.mode = 'KSQ';
+      currentState.search = s.u || s.n;
+      byId('searchStudent').value = currentState.search;
+      byId('findStudent').value = '';
+      renderFind();
+      populateSelects();
+      renderAll();
+    }
+    byId('findStudent').addEventListener('input', renderFind);
+    byId('findStudent').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); byId('findList').querySelector('[data-i]')?.click(); }
+    });
+    byId('findList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-i]');
+      if (b) pickStudent(roster[Number(b.dataset.i)]);
+    });
+
+    // ---------- Cədvəldə birbaşa bal yazmaq ----------
+    const draftKey = (s) => [currentState.mode, currentState.num, currentState.grade, currentState.parallel, currentState.subject, s.u || s.n].join('|');
+
+    async function saveScores(entries) {
+      if (!ensureFirebaseReadyForWrite()) return;
+      if (!canEditSubject(currentState.subject)) { denyWrite(); return; }
+      const batch = writeBatch(db);
+      const today = new Date().toLocaleDateString('en-CA');
+      const keys = [];
+      for (const { s, value } of entries) {
+        const score = Number(value);
+        if (value === '' || !Number.isInteger(score) || score < 0 || score > 100) {
+          showToast(`Bal 0–100 arası tam ədəd olmalıdır: ${escapeHtml(s.n)}`, 'error');
+          return;
+        }
+        const id = encodeURIComponent([currentState.mode, currentState.num, currentState.grade, currentState.parallel, currentState.subject, s.u || s.n].join('_'));
+        batch.set(doc(db, ...dataPath('results', id)), {
+          type: currentState.mode, num: Number(currentState.num), grade: Number(currentState.grade),
+          parallel: currentState.parallel, subject: currentState.subject,
+          student: s.n, utis: s.u, score, date: today, note: '', createdAt: Date.now(),
+          ...(entries.find((x) => x.s === s)?.q ? { q: entries.find((x) => x.s === s).q } : {})
+        });
+        keys.push(draftKey(s));
+      }
+      if (!keys.length) return;
+      try {
+        keys.forEach((k) => scoreDrafts.delete(k));
+        await batch.commit();
+        showToast(`${keys.length} nəticə yadda saxlandı`);
+      } catch (err) {
+        console.error(err);
+        entries.forEach(({ s, value }) => scoreDrafts.set(draftKey(s), value));
+        renderAll();
+        showToast('Yadda saxlama zamanı xəta baş verdi', 'error');
+      }
+    }
+
+    // ---------- Excel-dən yükləmə: bal və qiymət avtomatik hesablanır ----------
+    const normHead = (v) => String(v ?? '').trim().toLocaleLowerCase('az').replace(/ı/g, 'i').replace(/\s+/g, ' ');
+
+    function parseScoreRows(rows) {
+      const h = rows.findIndex((r) => r.some((c) => /^(utis|şagird|ad|ad soyad|soyad,? ad.*)/.test(normHead(c))));
+      if (h < 0) return null;
+      const head = rows[h].map(normHead);
+      const utisCol = head.findIndex((c) => c.startsWith('utis'));
+      const nameCol = head.findIndex((c) => /^(şagird|ad|soyad)/.test(c));
+      const totalCol = head.findIndex((c) => /^(bal|yekun|cəmi?)( bal)?$/.test(c));
+      const taskCols = head.map((c, i) => (/^(t|tapşiriq|sual)? ?\.?\d{1,2}$/.test(c) ? i : -1)).filter((i) => i >= 0);
+      if (totalCol < 0 && !taskCols.length) return null;
+      const num = (v) => Number(String(v).trim().replace(',', '.'));
+      return rows.slice(h + 1).map((r) => {
+        const cell = (i) => (i < 0 ? '' : String(r[i] ?? '').trim());
+        let raw = cell(totalCol);
+        if (raw === '') {
+          const parts = taskCols.map(cell).filter((v) => v !== '');
+          if (parts.length) raw = String(parts.reduce((a, v) => a + num(v), 0));
+        }
+        return { utis: cell(utisCol), name: cell(nameCol), score: raw === '' ? '' : Math.round(num(raw)) };
+      }).filter((x) => (x.utis || x.name) && x.score !== '');
+    }
+
+    byId('btnExcelImport').addEventListener('click', () => {
+      if (!['KSQ', 'BSQ'].includes(currentState.mode)) { showToast('Əvvəlcə KSQ və ya BSQ seçin', 'error'); return; }
+      if (!window.XLSX) { showToast('Excel modulu yüklənməyib, internet bağlantısını yoxlayın', 'error'); return; }
+      byId('excelFileInput').click();
+    });
+
+    byId('excelFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const grid = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+        if (import16(grid)) return;
+        const rows = parseScoreRows(grid);
+        if (!rows) { showToast('Sütunlar tapılmadı: UTİS və ya Şagird, üstəgəl Bal və ya 1, 2, 3...', 'error'); return; }
+        const list = classRoster();
+        const saved = appData.results.filter((r) => r.type === currentState.mode && Number(r.num) === Number(currentState.num)
+          && Number(r.grade) === Number(currentState.grade) && r.parallel === currentState.parallel && r.subject === currentState.subject);
+        const entries = new Map();
+        let unknown = 0, exists = 0, bad = 0;
+        for (const x of rows) {
+          const s = list.find((p) => x.utis && p.u === x.utis) || (x.name && findInClass(x.name));
+          if (!s || !list.includes(s)) { unknown++; continue; }
+          if (!(x.score >= 0 && x.score <= 100)) { bad++; continue; }
+          if (saved.some((r) => (r.utis ? r.utis === s.u : r.student === s.n))) { exists++; continue; }
+          entries.set(s, { s, value: String(x.score) });
+        }
+        const info = `${currentState.grade}${currentState.parallel}, ${currentState.subject}, ${currentState.mode} №${currentState.num}\n`
+          + `Yazılacaq: ${entries.size}\nArtıq balı var (dəyişmir): ${exists}\nSinifdə tapılmadı: ${unknown}\nSəhv bal: ${bad}`;
+        if (!entries.size) { alert(info); return; }
+        const preview = [...entries.values()].slice(0, 10).map((x) => `${x.s.n}: ${x.value} bal, qiymət ${calculateMark(x.value)}`).join('\n');
+        if (confirm(`${info}\n\n${preview}${entries.size > 10 ? '\n...' : ''}\n\nYadda saxlanılsın?`)) await saveScores([...entries.values()]);
+      } catch (err) {
+        console.error(err);
+        showToast('Excel faylı oxunmadı', 'error');
+      }
+    });
+
+    byId('btnExcelTemplate').addEventListener('click', () => {
+      if (!window.XLSX) { showToast('Excel modulu yüklənməyib', 'error'); return; }
+      const data = [['UTİS', 'Şagird', 'Bal'], ...classRoster().map((s) => [s.u, s.n, ''])];
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      ws['!cols'] = [{ wch: 12 }, { wch: 42 }, { wch: 8 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Ballar');
+      XLSX.writeFile(wb, `Sablon_${currentState.grade}${currentState.parallel}.xlsx`);
+    });
+
+    // ---------- 16 suallıq KSQ: sual üzrə hesablama və təhlil ----------
+    let qW = [4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 9, 9, 10];
+    let qRows = []; // { s, a: [16] }
+    const qMax = (i) => (i < 13 ? 1 : qW[i]);
+    const qPts = (a, i) => (a[i] === '' ? 0 : i < 13 ? a[i] * qW[i] : a[i]);
+    const qTotal = (a) => (a.every((v) => v === '') ? '' : a.reduce((t, v, i) => t + qPts(a, i), 0));
+    const sameExam = (r) => r.type === currentState.mode && Number(r.num) === Number(currentState.num)
+      && Number(r.grade) === Number(currentState.grade) && r.parallel === currentState.parallel && r.subject === currentState.subject;
+    const resultOf = (s) => appData.results.find((r) => sameExam(r) && (r.utis ? r.utis === s.u : r.student === s.n));
+
+    const qBox = document.createElement('div');
+    qBox.style.cssText = 'display:none;position:fixed;inset:0;z-index:45;overflow:auto;background:#0b0e14;color:#e2e8f0;padding:12px;font-size:13px';
+    document.body.appendChild(qBox);
+
+    function open16() {
+      if (!['KSQ', 'BSQ'].includes(currentState.mode)) { showToast('Əvvəlcə KSQ və ya BSQ seçin', 'error'); return false; }
+      qRows = classRoster().map((s) => ({ s, a: resultOf(s)?.q?.slice() || Array(16).fill('') }));
+      const inp = 'style="width:38px;background:#151a24;border:1px solid #334155;border-radius:4px;text-align:center;color:#fff"';
+      qBox.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <b>${currentState.grade}${escapeHtml(currentState.parallel)} • ${escapeHtml(currentState.subject)} • ${currentState.mode} №${currentState.num}</b>
+          <button data-q="save" style="background:#059669;padding:6px 12px;border-radius:8px">Yadda saxla</button>
+          <button data-q="close" style="background:#334155;padding:6px 12px;border-radius:8px">Bağla</button></div>
+        <p>1–13-cü suallar: düzgün 1, səhv 0. 14–16-cı suallar: toplanan bal. Cavabsız xana boş qalır.</p>
+        <div style="overflow-x:auto"><table style="border-collapse:collapse;white-space:nowrap">
+          <tr><th>Şagird</th>${qW.map((w, i) => `<th>${i + 1}<br><small>${w} bal</small></th>`).join('')}<th>Bal</th><th>Qiymət</th></tr>
+          ${qRows.map((r, n) => `<tr><td style="padding:2px 6px">${escapeHtml(r.s.n)}</td>${r.a.map((v, i) => `<td><input ${inp} inputmode="numeric" data-n="${n}" data-i="${i}" value="${v}"></td>`).join('')}<td id="qt${n}" style="padding:0 8px"></td><td id="qm${n}" style="text-align:center"></td></tr>`).join('')}
+        </table></div><div id="qStats"></div>`;
+      qBox.style.display = 'block';
+      calc16();
+      return true;
+    }
+
+    function calc16() {
+      qRows.forEach((r, n) => {
+        const t = qTotal(r.a);
+        byId('qt' + n).textContent = t;
+        byId('qm' + n).textContent = t === '' ? '' : calculateMark(t);
+      });
+      const done = qRows.map((r) => ({ n: r.s.n, a: r.a, t: qTotal(r.a) })).filter((x) => x.t !== '');
+      const k = done.length;
+      const pct = (x) => (k ? Math.round((x / k) * 1000) / 10 : 0);
+      const marks = [5, 4, 3, 2].map((m) => [m, done.filter((x) => calculateMark(x.t) === m).length]);
+      const bar = (label, p, text) => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:70px">${label}</span><div style="flex:1;max-width:420px;background:#1e293b"><div style="width:${p}%;height:14px;background:#38bdf8"></div></div><span>${text}</span></div>`;
+      const stats = [['Şagird sayı', qRows.length], ['İştirak edən', k], ['İştirak etməyən', qRows.length - k],
+        ['Orta bal', k ? (done.reduce((t, x) => t + x.t, 0) / k).toFixed(1) : 0],
+        ['Ən yüksək', k ? Math.max(...done.map((x) => x.t)) : 0], ['Ən aşağı', k ? Math.min(...done.map((x) => x.t)) : 0],
+        ['Keyfiyyət (4 və 5)', pct(marks[0][1] + marks[1][1]) + '%'], ['Mənimsəmə (3, 4, 5)', pct(k - marks[3][1]) + '%']];
+      const risk = done.filter((x) => x.t <= 30);
+      byId('qStats').innerHTML = `<h3><br><b>Sinfin təhlili</b></h3>${stats.map(([a, b]) => `<div>${a}: <b>${b}</b></div>`).join('')}
+        <h3><br><b>Qiymət bölgüsü</b></h3>${marks.map(([m, c]) => bar('Qiymət ' + m, pct(c), `${c} nəfər (${pct(c)}%)`)).join('')}
+        <h3><br><b>Suallar üzrə mənimsəmə</b></h3>${qW.map((w, i) => {
+          const p = pct(done.reduce((t, x) => t + qPts(x.a, i), 0) / w);
+          return bar('Sual ' + (i + 1), p, p + '%');
+        }).join('')}
+        <h3><br><b>Risk qrupu (0–30 bal)</b></h3>${risk.map((x) => `<div>${escapeHtml(x.n)}: ${x.t} bal</div>`).join('') || 'Yoxdur'}`;
+    }
+
+    function import16(grid) {
+      const h = grid.findIndex((r) => [1, 14, 16].every((q) => r.some((c) => String(c).trim() === String(q))) && r.some((c) => normHead(c).startsWith('şagird')));
+      if (h < 0) return false;
+      const head = grid[h].map((c) => String(c).trim());
+      const cols = Array.from({ length: 16 }, (_, i) => head.indexOf(String(i + 1)));
+      const nameCol = head.findIndex((c) => normHead(c).startsWith('şagird'));
+      if (cols.includes(-1) || !open16()) return true;
+      let unknown = 0, bad = 0;
+      for (const row of grid.slice(h + 1)) {
+        const name = String(row[nameCol] ?? '').trim();
+        const raw = cols.map((c) => String(row[c] ?? '').trim().replace(',', '.'));
+        if (!name || raw.every((v) => v === '')) continue;
+        const r = qRows.find((x) => x.s === findInClass(name));
+        if (!r) { unknown++; continue; }
+        r.a = raw.map((v, i) => {
+          if (v === '') return '';
+          if (Number(v) >= 0 && Number(v) <= qMax(i)) return Number(v);
+          bad++; return '';
+        });
+      }
+      qRows.forEach((r, n) => r.a.forEach((v, i) => { qBox.querySelector(`[data-n="${n}"][data-i="${i}"]`).value = v; }));
+      calc16();
+      alert(`Excel oxundu. Sinifdə tapılmayan ad: ${unknown}. Səhv xana: ${bad}. Yoxlayıb “Yadda saxla” basın.`);
+      return true;
+    }
+
+    byId('btnKsq16').addEventListener('click', open16);
+    qBox.addEventListener('input', (e) => {
+      const { n, i } = e.target.dataset;
+      if (n === undefined) return;
+      let v = e.target.value.trim().replace(',', '.');
+      if (v !== '' && !(Number(v) >= 0 && Number(v) <= qMax(Number(i)))) { v = ''; e.target.value = ''; }
+      qRows[n].a[i] = v === '' ? '' : Number(v);
+      calc16();
+    });
+    qBox.addEventListener('click', async (e) => {
+      const act = e.target.dataset.q;
+      if (act === 'close') qBox.style.display = 'none';
+      if (act !== 'save') return;
+      const idOf = (s) => encodeURIComponent([currentState.mode, currentState.num, currentState.grade, currentState.parallel, currentState.subject, s.u || s.n].join('_'));
+      const filled = qRows.filter((r) => qTotal(r.a) !== '');
+      const ok = filled.filter((r) => !resultOf(r.s) || resultOf(r.s).id === idOf(r.s));
+      if (ok.length < filled.length) alert(`${filled.length - ok.length} şagirdin balı əvvəlcədən başqa üsulla yazılıb, dəyişdirilmədi.`);
+      if (ok.length) await saveScores(ok.map((r) => ({ s: r.s, value: String(Math.round(qTotal(r.a))), q: r.a })));
+    });
+
+    const pendingByKey = new Map(); // cədvəldəki balsız şagirdlər
+    const draftEntries = () => [...pendingByKey].filter(([k]) => scoreDrafts.get(k)).map(([k, s]) => ({ s, value: scoreDrafts.get(k) }));
+    byId('resultsTableBody').addEventListener('input', (e) => {
+      const inp = e.target.closest('input[data-key]');
+      if (inp) scoreDrafts.set(inp.dataset.key, inp.value);
+    });
+    byId('resultsTableBody').addEventListener('keydown', (e) => {
+      const inp = e.target.closest('input[data-key]');
+      if (!inp || e.key !== 'Enter') return;
+      e.preventDefault();
+      const all = [...byId('resultsTableBody').querySelectorAll('input[data-key]')];
+      const next = all[all.indexOf(inp) + 1];
+      const nextKey = next && next.dataset.key;
+      saveScores([{ s: pendingByKey.get(inp.dataset.key), value: inp.value }]);
+      if (nextKey) [...byId('resultsTableBody').querySelectorAll('input[data-key]')].find((i) => i.dataset.key === nextKey)?.focus();
+    });
+    byId('resultsTableBody').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-save-key]');
+      if (b) saveScores([{ s: pendingByKey.get(b.dataset.saveKey), value: scoreDrafts.get(b.dataset.saveKey) || '' }]);
+    });
+    byId('btnSaveAll').addEventListener('click', () => saveScores(draftEntries()));
+
+    function subscribeToTrash() {
+      if (!currentUser || !db) return;
+      const col = collection(db, ...dataPath('trash'));
+      unsubscribeTrash = onSnapshot(col, (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+        appData.trash = list;
+        updateTrashBadge();
+        if (!byId('trashModal').classList.contains('hidden')) renderTrashList();
+      }, (err) => console.error('Silinənlər dinləmə xətası:', err));
+    }
+
+    function subscribeToUsers() {
+      if (!currentUser || !db) return;
+      const col = collection(db, ...dataPath('users'));
+      unsubscribeUsers = onSnapshot(col, (snap) => {
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        usersList = list;
+        if (!byId('usersModal').classList.contains('hidden')) renderUsersModal();
+      }, (err) => console.error('İstifadəçilər dinləmə xətası:', err));
+    }
+
+    function handleProfile(p) {
+      currentProfile = p;
+      if (p && p.status === 'active') {
+        hideGate();
+        if (listenersRole !== p.role) startDataListeners();
+        setSyncStatus('live', 'Canlı Sinxron');
+      } else {
+        stopDataListeners();
+        appData.results = []; appData.trash = []; usersList = [];
+        showGate(p && p.status === 'disabled' ? 'blocked' : 'pending');
+      }
+      applyRoleUI();
+      renderAll();
+    }
+
+    async function onAuthChanged(user) {
+      if (typeof unsubscribeProfile === 'function') { try { unsubscribeProfile(); } catch (_) {} }
+      unsubscribeProfile = null;
+      stopDataListeners();
+      currentProfile = null;
+      appData.results = []; appData.trash = []; usersList = [];
+      currentUser = user || null;
+
+      if (!user) {
+        showGate('login');
+        setSyncStatus('connecting', 'Giriş tələb olunur');
+        applyRoleUI();
+        renderAll();
+        return;
+      }
+
+      setSyncStatus('connecting', 'Profil yüklənir...');
+      const ref = doc(db, ...dataPath('users', user.uid));
+      try {
+        const snap = await getDoc(ref);
+        if (auth && auth.currentUser !== user) return;
+        if (!snap.exists()) {
+          await setDoc(ref, {
+            email: user.email || '',
+            name: pendingDisplayName || (user.email || '').split('@')[0],
+            role: 'viewer',
+            status: 'pending',
+            subjects: [],
+            createdAt: Date.now()
+          });
+          pendingDisplayName = '';
+        }
+      } catch (err) {
+        console.error('Profil xətası:', err);
+        setSyncStatus('error', 'Profil xətası');
+        showGate('blocked', authErrorText(err), 'Profil yüklənmədi');
+        return;
+      }
+      if (auth && auth.currentUser !== user) return;
+      unsubscribeProfile = onSnapshot(ref,
+        (s) => handleProfile(s.exists() ? s.data() : null),
+        (err) => {
+          console.error('Profil dinləmə xətası:', err);
+          showGate('blocked', authErrorText(err), 'Profil oxunmadı');
+        });
+    }
+
+    // ---------- Rola görə interfeys ----------
+    function updateTrashBadge() {
+      const n = appData.trash.filter((r) => canEditSubject(r.subject)).length;
+      const b = byId('trashCount');
+      b.textContent = n;
+      b.style.display = n ? '' : 'none';
+    }
+
+    function applyRoleUI() {
+      const p = currentProfile;
+      const active = !!(p && p.status === 'active');
+
+      const badge = byId('roleBadge');
+      if (active) {
+        badge.style.display = 'inline-flex';
+        badge.className = 'kx-role kx-role-' + p.role;
+        badge.textContent = ROLE_LABELS[p.role] || p.role;
+      } else {
+        badge.style.display = 'none';
+      }
+
+      const info = byId('menuUserInfo');
+      if (active) {
+        info.style.display = '';
+        info.innerHTML = `<strong>${escapeHtml(p.name || p.email || '')}</strong><span>${escapeHtml(p.email || '')}</span>`;
+      } else {
+        info.style.display = 'none';
+      }
+
+      byId('adminMenu').style.display = active && isAdmin() ? '' : 'none';
+      byId('findWrap').style.display = active && (isAdmin() || isTeacher()) ? '' : 'none';
+      byId('btnOpenTrash').style.display = active && (isAdmin() || isTeacher()) ? '' : 'none';
+      byId('btnSignOut').style.display = currentUser ? '' : 'none';
+      updateTrashBadge();
+
+      const canWrite = active && currentState.mode !== 'LINKS' && canEditSubject(currentState.subject);
+      ['btnAddResult', 'btnBulkAdd', 'btnEmptyAddFirst'].forEach((id) => {
+        byId(id).style.display = canWrite ? '' : 'none';
+      });
+
+      byId('thActions').style.display = active && p.role !== 'viewer' ? '' : 'none';
+
+      byId('tableSubtitle').textContent = active && !canEditSubject(currentState.subject)
+        ? 'Yalnız baxış rejimi — bu fənn üzrə redaktə icazəniz yoxdur'
+        : 'Seçilmiş sinif və fənn üzrə real şagird nəticələri';
+    }
+
+    // ---------- Silinənlər (geri qaytar) ----------
+    function actorLabel() {
+      return (currentProfile && (currentProfile.name || currentProfile.email)) || (currentUser && currentUser.email) || '';
+    }
+
+    async function moveToTrash(item) {
+      const { id, ...data } = item;
+      const batch = writeBatch(db);
+      batch.set(doc(db, ...dataPath('trash', id)), { ...data, deletedAt: Date.now(), deletedBy: actorLabel() });
+      batch.delete(doc(db, ...dataPath('results', id)));
+      await batch.commit();
+      return data;
+    }
+
+    async function restoreFromTrash(id, data) {
+      const batch = writeBatch(db);
+      batch.set(doc(db, ...dataPath('results', id)), data);
+      batch.delete(doc(db, ...dataPath('trash', id)));
+      await batch.commit();
+    }
+
+    function renderTrashList() {
+      const box = byId('trashList');
+      const rows = appData.trash.filter((r) => canEditSubject(r.subject));
+      if (!rows.length) {
+        box.innerHTML = '<div class="kx-empty">Silinmiş nəticə yoxdur.</div>';
+        return;
+      }
+      box.innerHTML = rows.map((r) => {
+        const when = r.deletedAt ? new Date(r.deletedAt).toLocaleString('az-AZ') : '';
+        return `
+          <div class="kx-box kx-trow" data-id="${escapeHtml(r.id)}">
+            <div>
+              <div class="kx-user-name">${escapeHtml(r.student || '')} <span class="kx-chip">${escapeHtml(String(r.score))} bal</span></div>
+              <div class="kx-user-mail">${escapeHtml(String(r.grade))}${escapeHtml(r.parallel || '')} • ${escapeHtml(r.subject || '')} • ${escapeHtml(r.type || '')}-${escapeHtml(String(r.num))}</div>
+              <div class="kx-user-mail">Silinib: ${escapeHtml(when)}${r.deletedBy ? ' • ' + escapeHtml(r.deletedBy) : ''}</div>
+            </div>
+            <div class="kx-row" style="margin-top:0">
+              <button type="button" data-act="restore" class="kx-btn kx-btn-ok kx-btn-sm"><i class="fa-solid fa-rotate-left"></i> Geri qaytar</button>
+              <button type="button" data-act="purge" class="kx-btn kx-btn-danger kx-btn-sm"><i class="fa-regular fa-trash-can"></i> Birdəfəlik sil</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    byId('trashList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const id = btn.closest('[data-id]').dataset.id;
+      const item = appData.trash.find((r) => r.id === id);
+      if (!item || !canEditSubject(item.subject)) return;
+
+      if (btn.dataset.act === 'restore') {
+        const { id: _id, deletedAt, deletedBy, ...data } = item;
+        btn.disabled = true;
+        try {
+          await restoreFromTrash(id, data);
+          showToast('Nəticə geri qaytarıldı');
+        } catch (err) {
+          console.error(err);
+          showToast('Geri qaytarmaq mümkün olmadı', 'error');
+          btn.disabled = false;
+        }
+      } else if (btn.dataset.act === 'purge') {
+        if (btn.dataset.armed !== '1') {
+          btn.dataset.armed = '1';
+          btn.textContent = 'Əminsiniz?';
+          setTimeout(() => {
+            if (btn.isConnected) { btn.dataset.armed = ''; btn.innerHTML = '<i class="fa-regular fa-trash-can"></i> Birdəfəlik sil'; }
+          }, 3000);
+          return;
+        }
+        try {
+          await deleteDoc(doc(db, ...dataPath('trash', id)));
+          showToast('Birdəfəlik silindi', 'info');
+        } catch (err) {
+          console.error(err);
+          showToast('Silmək mümkün olmadı', 'error');
+        }
+      }
+    });
+
+    byId('btnOpenTrash').addEventListener('click', () => {
+      if (!(isAdmin() || isTeacher())) return;
+      renderTrashList();
+      openModal('trashModal');
+    });
+
+    // ---------- İstifadəçi idarəsi (administrator) ----------
+    async function adminCreateUser({ name, email, password, role, subjects }) {
+      // İkinci Firebase tətbiqi: administratorun öz sessiyası bağlanmasın deyə
+      const secApp = initializeApp(fbApp.options, 'secondary_' + Date.now());
+      try {
+        const secAuth = getAuth(secApp);
+        const cred = await createUserWithEmailAndPassword(secAuth, email, password);
+        await setDoc(doc(db, ...dataPath('users', cred.user.uid)), {
+          email, name, role,
+          status: 'active',
+          subjects: role === 'teacher' ? subjects : [],
+          createdAt: Date.now(),
+          createdBy: currentUser.uid
+        });
+        await signOut(secAuth);
+      } finally {
+        try { await deleteApp(secApp); } catch (_) {}
+      }
+    }
+
+    function subjectChecks(selected) {
+      return appData.subjects.map((s) =>
+        `<label class="kx-chk"><input type="checkbox" data-subj="${escapeHtml(s)}" ${selected.includes(s) ? 'checked' : ''} /> ${escapeHtml(s)}</label>`
+      ).join('');
+    }
+
+    function renderNewUserSubjects() {
+      byId('newUserSubjects').innerHTML = subjectChecks([]);
+      byId('newUserSubjects').style.display = byId('newUserRole').value === 'teacher' ? '' : 'none';
+    }
+
+    function renderUsersModal() {
+      const box = byId('usersList');
+      const order = { pending: 0, active: 1, disabled: 2 };
+      const list = [...usersList].sort((a, b) =>
+        ((order[a.status] ?? 1) - (order[b.status] ?? 1)) ||
+        String(a.name || a.email || '').localeCompare(String(b.name || b.email || ''), 'az'));
+
+      if (!list.length) {
+        box.innerHTML = '<div class="kx-empty">Hələ hesab yoxdur.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map((u) => {
+        const self = currentUser && u.id === currentUser.uid;
+        const status = u.status || 'pending';
+        const role = u.role || 'viewer';
+        const subjects = Array.isArray(u.subjects) ? u.subjects : [];
+        const opt = (val, label, cur) => `<option value="${val}" ${cur === val ? 'selected' : ''}>${label}</option>`;
+        return `
+          <div class="kx-box kx-user" data-uid="${escapeHtml(u.id)}">
+            <div class="kx-user-head">
+              <div>
+                <div class="kx-user-name">${escapeHtml(u.name || '—')}${self ? '<span class="kx-chip">Siz</span>' : ''}</div>
+                <div class="kx-user-mail">${escapeHtml(u.email || '')}</div>
+              </div>
+              <span class="kx-status kx-status-${escapeHtml(status)}">${escapeHtml(STATUS_LABELS[status] || status)}</span>
+            </div>
+            ${self ? '' : `
+            <div class="kx-row">
+              <select class="kx-input kx-sel" data-f="role">
+                ${opt('viewer', 'Baxış (şagird / valideyn)', role)}
+                ${opt('teacher', 'Müəllim', role)}
+                ${opt('admin', 'Administrator', role)}
+              </select>
+              <select class="kx-input kx-sel" data-f="status">
+                ${opt('active', 'Aktiv', status)}
+                ${opt('pending', 'Təsdiq gözləyir', status)}
+                ${opt('disabled', 'Dayandırılıb', status)}
+              </select>
+              <button type="button" data-act="save-user" class="kx-btn kx-btn-primary kx-btn-sm">Yadda saxla</button>
+            </div>
+            <div class="kx-subjects" style="display:${role === 'teacher' ? '' : 'none'}">${subjectChecks(subjects)}</div>`}
+          </div>`;
+      }).join('');
+    }
+
+    byId('usersList').addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-f="role"]');
+      if (!sel) return;
+      sel.closest('.kx-user').querySelector('.kx-subjects').style.display = sel.value === 'teacher' ? '' : 'none';
+    });
+
+    byId('usersList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-act="save-user"]');
+      if (!btn || !isAdmin()) return;
+      const card = btn.closest('.kx-user');
+      const uid = card.dataset.uid;
+      if (currentUser && uid === currentUser.uid) return;
+      const role = card.querySelector('[data-f="role"]').value;
+      const status = card.querySelector('[data-f="status"]').value;
+      const subjects = role === 'teacher'
+        ? [...card.querySelectorAll('input[data-subj]:checked')].map((i) => i.dataset.subj)
+        : [];
+      if (role === 'teacher' && status === 'active' && !subjects.length) {
+        showToast('Müəllim üçün ən azı bir fənn seçin', 'error');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, ...dataPath('users', uid)), { role, status, subjects, updatedAt: Date.now() });
+        showToast('İstifadəçi yeniləndi');
+      } catch (err) {
+        console.error(err);
+        showToast('Yeniləmək mümkün olmadı', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    byId('newUserRole').addEventListener('change', () => {
+      byId('newUserSubjects').style.display = byId('newUserRole').value === 'teacher' ? '' : 'none';
+    });
+
+    byId('btnCreateUser').addEventListener('click', async () => {
+      if (!isAdmin()) return;
+      const name = byId('newUserName').value.trim();
+      const email = byId('newUserEmail').value.trim();
+      const password = byId('newUserPassword').value;
+      const role = byId('newUserRole').value;
+      const subjects = role === 'teacher'
+        ? [...byId('newUserSubjects').querySelectorAll('input[data-subj]:checked')].map((i) => i.dataset.subj)
+        : [];
+      if (!name || !email || password.length < 6) {
+        showToast('Ad, e-poçt və ən azı 6 simvollu şifrə lazımdır', 'error');
+        return;
+      }
+      if (role === 'teacher' && !subjects.length) {
+        showToast('Müəllim üçün ən azı bir fənn seçin', 'error');
+        return;
+      }
+      const btn = byId('btnCreateUser');
+      btn.disabled = true;
+      try {
+        await adminCreateUser({ name, email, password, role, subjects });
+        showToast(`İstifadəçi yaradıldı: ${escapeHtml(email)}`);
+        ['newUserName', 'newUserEmail', 'newUserPassword'].forEach((id) => { byId(id).value = ''; });
+        renderNewUserSubjects();
+      } catch (err) {
+        console.error(err);
+        showToast(authErrorText(err), 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    byId('btnOpenUsers').addEventListener('click', () => {
+      if (!isAdmin()) return;
+      renderNewUserSubjects();
+      renderUsersModal();
+      openModal('usersModal');
+    });
+
+    // =========================================================
+    // 7. BAŞLANĞIC YÜKLƏMƏ
+    // =========================================================
+    parseHash();
+    populateSelects();
+    renderAll();
+
+    const savedConfig = loadSavedFirebaseConfig();
+    if (savedConfig && savedConfig.config) {
+      connectFirebase(savedConfig.config);
+    } else {
+      setSyncStatus('missing', 'Konfiqurasiya yoxdur');
+      hideGate();
+    }
+
+    // Bağlantı çox uzansa, giriş formunu göstər
+    setTimeout(() => {
+      if (byId('gateLoading').style.display !== 'none' && !byId('authGate').classList.contains('kx-hide')) {
+        showGate('login', 'Qoşulma uzun çəkir. Internet bağlantısını yoxlayın.');
+      }
+    }, 12000);
+  </script>
+<script>
+  (function () {
+    const menu = document.getElementById('moreMenu');
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) || e.target.closest('#moreMenu button')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
+  })();
+</script>
+</body>
+</html>
