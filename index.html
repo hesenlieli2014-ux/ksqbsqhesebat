@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Məktəb KSQ & BSQ Hesabat Sistemi — Real-Vaxt</title>
+  <title>257 nömrəli tam orta ümumtəhsil məktəbi — KSQ & BSQ Hesabat Sistemi</title>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +127,8 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
   <div id="authGate" class="kx-gate no-print">
     <div class="kx-card">
       <div class="kx-logo"><i class="fa-solid fa-graduation-cap"></i></div>
-      <h2 class="kx-h">KSQ &amp; BSQ Hesabat Sistemi</h2>
+      <h2 class="kx-h">257 nömrəli tam orta ümumtəhsil məktəbi</h2>
+      <p class="kx-sub">KSQ &amp; BSQ Hesabat Sistemi</p>
 
       <div id="gateLoading" class="kx-sub" style="margin-top:12px">Yüklənir...</div>
 
@@ -174,7 +175,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
-              KSQ & BSQ Hesabat Sistemi
+              257 nömrəli tam orta ümumtəhsil məktəbi
             </h1>
             <span id="roleBadge" class="kx-role" style="display:none"></span>
             <span id="syncStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
@@ -253,7 +254,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
 
   <!-- Çap Başlığı (Yalnız PDF/Çap zamanı görünür) -->
   <div class="hidden print-only max-w-7xl mx-auto px-6 pt-6 pb-2 border-b border-slate-300 mb-4">
-    <h1 class="text-2xl font-bold text-black">Məktəb Üzrə Summativ Qiymətləndirmə Hesabatı</h1>
+    <h1 class="text-2xl font-bold text-black">257 nömrəli tam orta ümumtəhsil məktəbi — Summativ Qiymətləndirmə Hesabatı</h1>
     <p id="printSubtitle" class="text-sm text-slate-600 mt-1"></p>
   </div>
 
@@ -272,7 +273,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
           <!-- Sinif seçimi -->
           <div>
             <label for="selectGrade" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-              Sinif (2–11)
+              Sinif (0–11)
             </label>
             <select id="selectGrade" class="w-full bg-[#0b0e14] border border-borderDark focus:border-sky-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none transition-colors">
             </select>
@@ -506,7 +507,7 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
 
   <!-- Alt Məlumat (Footer) -->
   <footer class="border-t border-borderDark bg-[#0b0e14] py-4 px-4 text-center text-xs text-slate-500 no-print">
-    KSQ & BSQ Hesabat Sistemi • Firebase Konfiqurasiyası ilə bütün cihazlarda real-vaxt sinxronizasiya.
+    257 nömrəli tam orta ümumtəhsil məktəbi • KSQ & BSQ Hesabat Sistemi • Real-vaxt sinxronizasiya.
   </footer>
 
   <!-- MODAL 0: Firebase Konfiqurasiya Quraşdırıcısı və Təlimat -->
@@ -901,8 +902,8 @@ service cloud.firestore {
     // =========================================================
     // 1. STANDART KONFİQURASİYA VƏ VƏZİYYƏT (SIFIR SAXTA DATA)
     // =========================================================
-    const DEFAULT_GRADES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-    const DEFAULT_PARALLELS = ['A', 'B', 'C', 'Ç', 'D', 'E', 'F'];
+    const DEFAULT_GRADES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    const DEFAULT_PARALLELS = ['A', 'B', 'C', 'Ç', 'D', 'E', 'Ə', 'F', 'G', 'H', 'K', 'L', 'R', 'X'];
     const DEFAULT_SUBJECTS = [
       'Azərbaycan dili', 'Ədəbiyyat', 'Riyaziyyat', 'Xarici dil (İngilis dili)',
       'Rus dili', 'Tarix', 'Azərbaycan tarixi', 'Coğrafiya',
@@ -1309,7 +1310,7 @@ service cloud.firestore {
     // =========================================================
     function populateSelects() {
       const gradeEl = document.getElementById('selectGrade');
-      gradeEl.innerHTML = DEFAULT_GRADES.map(g => `<option value="${g}">${g}-ci sinif</option>`).join('');
+      gradeEl.innerHTML = DEFAULT_GRADES.map(g => `<option value="${g}">${g === 0 ? 'Məktəbəhazırlıq (0)' : g + '-ci sinif'}</option>`).join('');
       gradeEl.value = currentState.grade;
 
       const parallelEl = document.getElementById('selectParallel');
@@ -1515,7 +1516,7 @@ service cloud.firestore {
       byId('saveAllWrap').style.display = writable && rows.some((r) => r.pending) ? 'flex' : 'none';
 
       tbody.innerHTML = rows.map((r, idx) => {
-        const nameCell = `${escapeHtml(r.student)}${r.utis ? `<span class="kx-utis">UTİS: ${escapeHtml(r.utis)}</span>` : ''}`;
+        const nameCell = escapeHtml(r.student);
         if (r.pending) {
           const key = draftKey(r.pending);
           pendingByKey.set(key, r.pending);
@@ -2458,7 +2459,7 @@ service cloud.firestore {
       box.innerHTML = hits.slice(0, 30).map((s) => `
         <button type="button" class="kx-find-item" data-i="${roster.indexOf(s)}">
           <span>${escapeHtml(s.n)}</span>
-          <span class="kx-find-meta">${s.g}${escapeHtml(s.p)} • UTİS: ${escapeHtml(s.u || 'yoxdur')}</span>
+          <span class="kx-find-meta">${s.g}${escapeHtml(s.p)}${s.u ? ` • UTİS: ${escapeHtml(s.u)}` : ''}</span>
         </button>`).join('')
         + (hits.length > 30 ? `<div class="kx-empty">Daha ${hits.length - 30} nəticə var, axtarışı dəqiqləşdirin.</div>` : '')
         || '<div class="kx-empty">Şagird tapılmadı.</div>';
