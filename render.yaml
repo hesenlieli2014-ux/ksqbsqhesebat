@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ksq-bsq-hesabat
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /roster.js
+        name: Cache-Control
+        value: no-cache
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
