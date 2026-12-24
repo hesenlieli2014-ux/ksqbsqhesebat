@@ -138,6 +138,20 @@ section:has(#statTotal) i + * , section:has(#statTotal) div:has(> i) { display:n
     #filtersSection > .flex > .flex { grid-template-columns: 1fr; }
   }
 </style>
+<style>
+#rpBox{display:none;position:fixed;inset:0;z-index:45;overflow:auto;background:#0b0e14;padding:12px}
+.rp-bar{max-width:1000px;margin:0 auto 12px;color:#cbd5e1;font-size:13px}.rp-bar nav,.rp-bar>div{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin-bottom:8px}
+.rp-bar button,.rp-edit button{padding:7px 12px;border-radius:8px;background:#262c3d;color:#fff}.rp-bar button.on,.rp-edit button{background:#0369a1}
+.rp-bar select{display:block;background:#151a24;color:#fff;border:1px solid #334155;border-radius:8px;padding:6px;max-width:240px}
+#rpBox article{max-width:1000px;margin:auto;background:#fff;color:#111;padding:24px;border-radius:8px;font-size:13px}
+#rpBox h2{font-size:18px;font-weight:700}#rpBox h3{font-size:15px;font-weight:700;margin:4px 0}#rpBox h4{font-weight:700;margin:18px 0 6px}#rpBox p{margin:6px 0}
+.rp-x{overflow-x:auto}#rpBox table{width:100%;border-collapse:collapse}#rpBox th,#rpBox td{border:1px solid #ccd;padding:5px 8px;text-align:left;vertical-align:top}#rpBox th{background:#eef1f7}
+#rpBox .up{color:#1e8449}#rpBox .down{color:#c0392b}
+.rp-row{display:flex;gap:8px;align-items:center;margin:3px 0;break-inside:avoid}.rp-row span{width:190px}.rp-row i{flex:1;background:#e5e7eb;height:10px}.rp-row b{display:block;height:10px}.rp-row em{width:40px;font-style:normal}
+.rp-page+.rp-page{margin-top:28px;border-top:2px dashed #ccd;padding-top:12px}
+.rp-edit select,.rp-edit input{border:1px solid #99a;border-radius:6px;padding:5px;background:#fff;color:#111}.rp-edit>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin:8px 0}
+@media print{body.rp-on>*:not(#rpBox){display:none!important}body.rp-on #rpBox{position:static;overflow:visible;background:#fff;padding:0}#rpBox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rp-bar,.rp-edit{display:none!important}#rpBox article{padding:0;max-width:none}.rp-x{overflow:visible}#rpBox tr{break-inside:avoid}.rp-page+.rp-page{break-before:page;border:0;margin:0}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
 
@@ -2524,6 +2538,7 @@ service cloud.firestore {
           type: currentState.mode, num: Number(currentState.num), grade: Number(currentState.grade),
           parallel: currentState.parallel, subject: currentState.subject,
           student: s.n, utis: s.u, score, date: today, note: '', createdAt: Date.now(),
+          ...(appData.results.find((r) => r.id === id)?.topics ? { topics: appData.results.find((r) => r.id === id).topics } : {}),
           ...(entries.find((x) => x.s === s)?.q ? { q: entries.find((x) => x.s === s).q } : {})
         });
         keys.push(draftKey(s));
@@ -3131,7 +3146,150 @@ service cloud.firestore {
         showGate('login', 'Qoşulma uzun çəkir. Internet bağlantısını yoxlayın.');
       }
     }, 12000);
-  </script>
+  
+    // ---------- Hesabatlar ----------
+    const rp = { tab: 'weak', per: '', grade: '', subject: '', cls: '', student: '' };
+    const E = (v) => escapeHtml(String(v ?? ''));
+    const perOf = (r) => { const d = new Date(r.date || r.createdAt || Date.now()); const m = d.getMonth() + 1, y = d.getFullYear() - (m < 9 ? 1 : 0); return `${y}-${m >= 9 || m === 1 ? 1 : 2}`; };
+    const prevPer = (p) => { const [y, h] = p.split('-'); return h === '2' ? `${y}-1` : h === '1' ? `${y - 1}-2` : String(y - 1); };
+    const perName = (p) => { const [y, h] = p.split('-'); return `${y}/${+y + 1}${h ? (h === '1' ? ', I yarımil' : ', II yarımil') : ', tədris ili'}`; };
+    const inPer = (p) => appData.results.filter((r) => perOf(r) === p || perOf(r).startsWith(p + '-'));
+    const stat = (a) => { const n = a.length, pc = (min) => n ? a.filter((r) => calculateMark(r.score) >= min).length * 100 / n : 0; return { n, avg: n ? a.reduce((t, r) => t + Number(r.score), 0) / n : 0, q: pc(4), m: pc(3) }; };
+    const group = (a, f) => a.reduce((m, r) => m.set(f(r), [...(m.get(f(r)) || []), r]), new Map());
+    const sorted = (m) => [...m].sort((a, b) => a[0].localeCompare(b[0], 'az', { numeric: true }));
+    const f1 = (v) => v.toFixed(1);
+    const delta = (a, b) => !a.n || !b.n ? '—' : `<span class="${a.avg >= b.avg ? 'up' : 'down'}">${a.avg >= b.avg ? '▲' : '▼'} ${f1(Math.abs(a.avg - b.avg))}</span>`;
+    const table = (head, rows) => rows.length ? `<div class="rp-x"><table><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '<p>Seçilmiş dövr üçün nəticə yoxdur.</p>';
+    const bars = (items) => items.map(([l, v]) => `<div class="rp-row"><span>${E(l)}</span><i><b style="width:${v}%;background:${v < 50 ? '#c0392b' : v < 70 ? '#d68910' : '#1e8449'}"></b></i><em>${f1(v)}</em></div>`).join('');
+    // Qrup üzrə cədvəl: orta bal, keyfiyyət, müvəffəqiyyət, əvvəlki dövrlə fərq
+    const summary = (title, rows, prev, f) => {
+      const old = group(prev, f), list = sorted(group(rows, f));
+      return table([title, 'Nəticə sayı', 'Orta bal', 'Keyfiyyət %', 'Müvəffəqiyyət %', 'Dəyişiklik'], list.map(([k, a]) => { const x = stat(a); return [E(k), x.n, f1(x.avg), f1(x.q), f1(x.m), delta(x, stat(old.get(k) || []))]; }))
+        + (list.length ? '<h4>Orta bal</h4>' + bars(list.map(([k, a]) => [k, stat(a).avg])) : '');
+    };
+    const testKey = (r) => [perOf(r), r.grade, r.subject, r.type, r.num].join('|');
+    function topicStats(rows) {
+      const names = new Map(appData.results.filter((r) => r.topics).map((r) => [testKey(r), r.topics]));
+      const acc = new Map();
+      rows.filter((r) => Array.isArray(r.q)).forEach((r) => r.q.forEach((v, i) => {
+        const name = (r.topics || names.get(testKey(r)))?.[i] || `${r.type}-${r.num}, sual ${i + 1}`;
+        const k = [r.grade, r.subject, name].join('|');
+        const x = acc.get(k) || { grade: r.grade, subject: r.subject, name, got: 0, max: 0, cls: new Set() };
+        x.got += qPts(r.q, i); x.max += qW[i]; x.cls.add(r.grade + r.parallel); acc.set(k, x);
+      }));
+      return [...acc.values()].map((x) => ({ ...x, p: x.got * 100 / x.max })).sort((a, b) => a.p - b.p);
+    }
+    const weakTable = (list) => table(['Sinif', 'Fənn', 'Mövzu', 'Mənimsəmə %', 'Tövsiyə'], list.map((x) => [E([...x.cls].join(', ')), E(x.subject), E(x.name), `<span class="${x.p < 50 ? 'down' : ''}">${f1(x.p)}</span>`, x.p < 50 ? 'Mövzu yenidən izah edilsin' : 'Əlavə tapşırıqlar verilsin']));
+
+    function studentSheet(rows, prev, key) {
+      const mine = rows.filter((r) => (r.utis || r.student) === key), old = prev.filter((r) => (r.utis || r.student) === key);
+      const list = (a, t) => a.filter((r) => r.type === t).sort((x, y) => x.num - y.num).map((r) => `${t}-${r.num}: <b>${E(r.score)}</b>`).join('<br>') || '—';
+      const x = stat(mine), o = stat(old);
+      return `<section class="rp-page"><h3>${E(mine[0].student)}</h3><p>${E(mine[0].grade + mine[0].parallel)} sinfi, UTİS: ${E(mine[0].utis || '—')}</p>
+        ${table(['Fənn', 'KSQ', 'BSQ', 'Orta bal', 'Əvvəlki dövr', 'Dəyişiklik'], sorted(group(mine, (r) => r.subject)).map(([k, a]) => { const c = stat(a), b = stat(old.filter((r) => r.subject === k)); return [E(k), list(a, 'KSQ'), list(a, 'BSQ'), f1(c.avg), b.n ? f1(b.avg) : '—', delta(c, b)]; }))}
+        <p><b>Ümumi orta bal: ${f1(x.avg)}</b> (əvvəlki dövr: ${o.n ? f1(o.avg) : 'məlumat yoxdur'}) ${delta(x, o)}</p></section>`;
+    }
+
+    function analysis(rows, prev) {
+      const x = stat(rows), o = stat(prev);
+      if (!x.n) return '';
+      const rank = (f) => [...group(rows, f)].map(([k, a]) => [k, stat(a).avg]).sort((a, b) => b[1] - a[1]);
+      const s = rank((r) => r.subject), c = rank((r) => r.grade + r.parallel), show = ([k, v]) => `${E(k)} (${f1(v)})`;
+      return `<p>Məktəb üzrə orta bal ${f1(x.avg)}, keyfiyyət ${f1(x.q)}%, müvəffəqiyyət ${f1(x.m)}% təşkil edir. ${o.n ? `Əvvəlki dövrlə müqayisədə orta bal ${f1(Math.abs(x.avg - o.avg))} bal ${x.avg >= o.avg ? 'yüksəlib' : 'azalıb'}.` : 'Əvvəlki dövr üzrə məlumat yoxdur.'}</p>
+        <p>Ən yüksək nəticə: fənn ${show(s[0])}, sinif ${show(c[0])}. Diqqət tələb edən: fənn ${show(s.at(-1))}, sinif ${show(c.at(-1))}.</p>`;
+    }
+
+    const rpBox = document.createElement('div');
+    rpBox.id = 'rpBox';
+    document.body.appendChild(rpBox);
+    const opts = (list, val, all) => (all ? `<option value="">${all}</option>` : '') + list.map(([v, l]) => `<option value="${E(v)}" ${v === val ? 'selected' : ''}>${E(l)}</option>`).join('');
+    const uniq = (a) => [...new Set(a.map(String))].sort((x, y) => x.localeCompare(y, 'az', { numeric: true })).map((v) => [v, v]);
+    const TABS = [['weak', 'Zəif mövzular'], ['student', 'Şagird hesabatı'], ['classes', 'Sinif müqayisəsi'], ['subjects', 'Fənlər üzrə'], ['director', 'Direktor hesabatı']];
+
+    function renderReports() {
+      const half = appData.results.map(perOf).concat(perOf({}));
+      const pers = [...new Set(half.concat(half.map((p) => p.split('-')[0])))].sort().reverse();
+      if (!pers.includes(rp.per)) rp.per = perOf({});
+      const all = inPer(rp.per), old = inPer(prevPer(rp.per)), t = rp.tab;
+      const sel = (key, label, html) => `<label>${label}<select data-rp="${key}">${html}</select></label>`;
+      let filters = sel('per', 'Dövr', opts(pers.map((p) => [p, perName(p)]), rp.per)), body = '';
+      const gradeSel = () => sel('grade', 'Sinif', opts(uniq(all.map((r) => r.grade)), rp.grade, 'Hamısı'));
+      const subjSel = () => sel('subject', 'Fənn', opts(uniq(all.map((r) => r.subject)), rp.subject, 'Hamısı'));
+      const match = (r) => (rp.grade === '' || String(r.grade) === rp.grade) && (!rp.subject || r.subject === rp.subject);
+      if (t === 'weak') {
+        filters += gradeSel() + subjSel();
+        const rows = all.filter(match), topics = topicStats(rows);
+        const areas = [...group(rows, (r) => `${r.grade}${r.parallel}, ${r.subject}`)].map(([k, a]) => [k, stat(a).avg]).filter((x) => x[1] < 70).sort((a, b) => a[1] - b[1]);
+        body = '<h4>Diqqət yetirilməli sinif və fənlər (orta bal 70-dən aşağı)</h4>' + (areas.length ? bars(areas) : '<p>Belə sinif və ya nəticə yoxdur.</p>')
+          + '<h4>Zəif mövzular (mənimsəmə 70%-dən aşağı)</h4>' + (topics.length ? weakTable(topics.filter((x) => x.p < 70)) : '<p>Mövzu təhlili üçün balları “16 suallıq” cədvəli ilə daxil edin.</p>');
+        const tests = group(rows.filter((r) => r.q && canEditSubject(r.subject)), testKey);
+        if (tests.size) {
+          const key = tests.has(rp.test) ? rp.test : (rp.test = [...tests.keys()][0]);
+          const cur = appData.results.find((r) => testKey(r) === key && r.topics)?.topics || [];
+          body += `<div class="rp-edit"><h4>Sualların mövzu adları</h4><select data-rp="test">${opts([...tests].map(([k, a]) => [k, `${a[0].grade}-ci sinif, ${a[0].subject}, ${a[0].type}-${a[0].num}`]), key)}</select>
+            <div>${qW.map((_, i) => `<input data-topic="${i}" value="${E(cur[i])}" placeholder="Sual ${i + 1}">`).join('')}</div><button data-act="topics">Mövzuları yadda saxla</button></div>`;
+        }
+      } else if (t === 'student') {
+        const classes = uniq(all.map((r) => r.grade + r.parallel));
+        if (!classes.some((c) => c[0] === rp.cls)) rp.cls = classes[0]?.[0] || '';
+        const rows = all.filter((r) => r.grade + r.parallel === rp.cls);
+        const people = [...new Map(rows.map((r) => [r.utis || r.student, r.student]))].sort((a, b) => a[1].localeCompare(b[1], 'az'));
+        const chosen = people.filter((p) => !rp.student || p[0] === rp.student);
+        filters += sel('cls', 'Sinif', opts(classes, rp.cls)) + sel('student', 'Şagird', opts(people, rp.student, 'Bütün sinif'));
+        body = (chosen.length ? chosen : people).map((p) => studentSheet(rows, old, p[0])).join('') || '<p>Seçilmiş dövr üçün nəticə yoxdur.</p>';
+      } else if (t === 'classes') {
+        if (rp.grade === '') rp.grade = String(all[0]?.grade ?? '');
+        if (!rp.subject) rp.subject = all.some((r) => r.subject === 'Riyaziyyat') ? 'Riyaziyyat' : all[0]?.subject || '';
+        filters += gradeSel() + subjSel();
+        body = summary('Sinif', all.filter(match), old.filter(match), (r) => r.grade + r.parallel);
+      } else if (t === 'subjects') {
+        body = summary('Fənn', all, old, (r) => r.subject);
+      } else {
+        const topics = topicStats(all).filter((x) => x.p < 70).slice(0, 10);
+        body = `<h4>Yekun təhlil</h4>${analysis(all, old)}<h4>Siniflər</h4>${summary('Sinif', all, old, (r) => r.grade + r.parallel)}<h4>Fənlər</h4>${summary('Fənn', all, old, (r) => r.subject)}${topics.length ? '<h4>Ən zəif mövzular</h4>' + weakTable(topics) : ''}`;
+      }
+      rpBox.innerHTML = `<div class="rp-bar"><nav>${TABS.map(([k, l]) => `<button data-tab="${k}" class="${k === t ? 'on' : ''}">${l}</button>`).join('')}</nav>
+        <div>${filters}<button data-act="print">PDF kimi çıxar</button><button data-act="close">Bağla</button></div></div>
+        <article><h2>257 nömrəli tam orta ümumtəhsil məktəbi</h2><h3>${TABS.find((x) => x[0] === t)[1]}: ${perName(rp.per)}</h3>${body}</article>`;
+    }
+
+    function openReports(tab) {
+      if (currentProfile?.status !== 'active') { showToast('Hesabat üçün sistemə daxil olun', 'error'); return; }
+      Object.assign(rp, { tab, grade: '', subject: '', student: '' });
+      renderReports();
+      rpBox.style.display = 'block';
+      document.body.classList.add('rp-on');
+    }
+    async function saveTopics() {
+      const recs = appData.results.filter((r) => testKey(r) === rp.test);
+      if (!recs.length || !ensureFirebaseReadyForWrite()) return;
+      if (!canEditSubject(recs[0].subject)) { denyWrite(); return; }
+      const topics = [...rpBox.querySelectorAll('[data-topic]')].map((i) => i.value.trim());
+      try {
+        const batch = writeBatch(db);
+        recs.forEach((r) => batch.update(doc(db, ...dataPath('results', r.id)), { topics }));
+        await batch.commit();
+        showToast('Mövzular yadda saxlandı');
+        renderReports();
+      } catch (err) { console.error(err); showToast('Mövzuları saxlamaq alınmadı', 'error'); }
+    }
+    rpBox.addEventListener('change', (e) => { const k = e.target.dataset.rp; if (!k) return; rp[k] = e.target.value; if (k === 'cls') rp.student = ''; renderReports(); });
+    rpBox.addEventListener('click', (e) => {
+      const { tab, act } = e.target.dataset;
+      if (tab) { Object.assign(rp, { tab, grade: '', subject: '', student: '' }); renderReports(); }
+      if (act === 'print') window.print();
+      if (act === 'topics') saveTopics();
+      if (act === 'close') { rpBox.style.display = 'none'; document.body.classList.remove('rp-on'); }
+    });
+    const lastTab = document.querySelector('.mode-tab[data-mode="ALL"]');
+    [['director', 'Direktor hesabatı'], ['weak', 'Hesabatlar']].forEach(([tab, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      b.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-sky-300 hover:bg-cardHover';
+      b.addEventListener('click', () => openReports(tab));
+      lastTab.after(b);
+    });
+</script>
 <script>
   (function () {
     const menu = document.getElementById('moreMenu');
